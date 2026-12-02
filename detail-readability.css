@@ -1,0 +1,140 @@
+/* Readability refresh — detail pages only, 2026-12-02. */
+main#content.detail-readable{
+  --detail-content-max:1180px;--detail-gutter:max(22px,5%,calc((100% - var(--detail-content-max))/2));
+  --dr-ink:#163252;--dr-muted:#344d6b;--dr-accent:#245bbf;--dr-line:#dbe7f5;--dr-tint:#f3f8ff;
+  --dr-body:19px;--dr-note:16px;color:var(--dr-ink);font-size:var(--dr-body);line-height:1.75;
+}
+main#content.detail-readable > .section{padding:clamp(36px,4.5vw,70px) var(--detail-gutter);background:#fff;border-top:1px solid var(--dr-line);}
+main#content.detail-readable > .section:nth-of-type(odd){background:#f5f8fc}
+main#content.detail-readable > .simple-hero,
+main#content.detail-readable > .spine-guide-header{padding:clamp(26px,4vw,52px) var(--detail-gutter) clamp(28px,4vw,46px);background:var(--dr-tint)}
+main#content.detail-readable > .detail-editorial > .detail-masthead{padding:clamp(26px,4vw,46px) var(--detail-gutter)}
+main#content.detail-readable h1,
+main#content.detail-readable .detail-heading-row h1,
+main#content.detail-readable .spine-guide-header h1{font-size:clamp(34px,4.1vw,52px);font-weight:750;letter-spacing:-.045em;line-height:1.28;margin:10px 0 16px;color:var(--dr-ink);word-break:keep-all;overflow-wrap:anywhere}
+main#content.detail-readable .section h2,main#content.detail-readable .detail-cta h2{font-size:clamp(27px,3.1vw,39px);line-height:1.35;letter-spacing:-.035em;font-weight:750;margin:0 0 16px;color:var(--dr-ink);word-break:keep-all;overflow-wrap:anywhere}
+main#content.detail-readable .section h3{font-size:clamp(21px,2vw,25px);line-height:1.45;letter-spacing:-.025em;font-weight:700;margin:0 0 8px;color:var(--dr-ink);word-break:keep-all;overflow-wrap:anywhere}
+main#content.detail-readable .section p,
+main#content.detail-readable .simple-hero p,
+main#content.detail-readable .detail-introduction>p,
+main#content.detail-readable .detail-cta p,
+main#content.detail-readable .spine-guide-header .spine-guide-intro{
+  color:var(--dr-muted);font-size:var(--dr-body);line-height:1.7;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;
+}
+main#content.detail-readable .section .topic-intro,main#content.detail-readable .simple-hero>.dr-lead{font-size:clamp(19px,2.1vw,23px);font-weight:550;max-width:790px;margin:0 0 22px;line-height:1.55}
+main#content.detail-readable .index{font-size:13px;font-weight:650;letter-spacing:.12em;color:var(--dr-accent);margin-bottom:10px;line-height:1.5}
+main#content.detail-readable .breadcrumbs{font-size:15px;line-height:1.6;margin:0 0 16px;overflow-wrap:anywhere}
+main#content.detail-readable .section .medical-notice,
+main#content.detail-readable .section .ultrasound-limit,
+main#content.detail-readable .section .topic-safety-note,
+main#content.detail-readable .section .insurance-note,
+main#content.detail-readable .section .flower-supporting-note{font-size:var(--dr-note);line-height:1.65;color:#344d6b;margin:18px 0 0;padding:14px 16px;background:#eef4fb;border-left:4px solid #7da2d8;border-radius:4px;max-width:none;word-break:keep-all;overflow-wrap:break-word}
+main#content.detail-readable .section .dr-alert{border-left-color:#a45524;background:#fff6ed;color:#623b25}
+main#content.detail-readable .dr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;align-items:stretch}
+main#content.detail-readable .dr-grid.dr-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+main#content.detail-readable .dr-card{min-width:0;padding:22px 20px;background:#fff;border:1px solid var(--dr-line);border-radius:12px;box-shadow:0 2px 8px #15335405}
+main#content.detail-readable .dr-card .dr-num{display:inline-flex;justify-content:center;align-items:center;min-width:36px;min-height:34px;padding:3px 9px;border-radius:8px;background:#e8f1ff;color:var(--dr-accent);font-size:15px;font-weight:750;margin-bottom:12px}
+main#content.detail-readable .dr-card p,main#content.detail-readable .topic-entries article p{margin:0;line-height:1.65}
+main#content.detail-readable .dr-card a,main#content.detail-readable .topic-entries article a{color:var(--dr-accent);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+main#content.detail-readable .dr-callout{margin:20px 0 0;border:1px solid #d5e4f8;background:var(--dr-tint);border-radius:12px;padding:22px}
+main#content.detail-readable .dr-callout p{margin:0;max-width:870px}
+main#content.detail-readable .dr-callout h3{margin-bottom:8px}
+main#content.detail-readable .dr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+main#content.detail-readable .dr-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 16px;border:1px solid #a9c4ed;border-radius:8px;background:white;color:var(--dr-accent);font-size:17px;font-weight:700;text-align:center;line-height:1.45;white-space:normal}
+main#content.detail-readable .dr-actions a.primary{background:#2f6fe4;color:#fff;border-color:#2f6fe4}
+main#content.detail-readable .dr-actions a:focus-visible,main#content.detail-readable .dr-card a:focus-visible{outline:3px solid #245bbf;outline-offset:3px}
+main#content.detail-readable .dr-insurance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+main#content.detail-readable .dr-insurance-grid .dr-card{padding:clamp(20px,2.7vw,32px);border:1px solid #bed3f0}
+main#content.detail-readable .dr-insurance-grid .dr-cost-card{background:#e6f0ff}
+main#content.detail-readable .dr-eyebrow{display:block;color:#245bbf;font-weight:750;font-size:15px;line-height:1.45;margin:0 0 8px}
+main#content.detail-readable .dr-insurance-grid h2{color:var(--dr-ink);font-size:clamp(26px,3.1vw,36px);font-weight:750;line-height:1.35;letter-spacing:-.035em;margin:0 0 10px;word-break:keep-all}
+main#content.detail-readable .dr-insurance-grid .dr-zero{display:block;color:#245bbf;font-size:clamp(45px,6vw,68px);font-weight:850;line-height:1.05;letter-spacing:-.05em;margin:9px 0}
+main#content.detail-readable .simple-hero .dr-insurance-grid p{font-size:var(--dr-body);margin:0;line-height:1.6}
+main#content.detail-readable .simple-hero .dr-insurance-grid .dr-condition{font-size:var(--dr-note);margin-top:10px;color:#344d6b}
+main#content.detail-readable .dr-hero-hours{display:inline-block!important;font-weight:650;color:var(--dr-ink)!important;margin:18px 0 0!important;font-size:var(--dr-note)!important}
+main#content.detail-readable .expanded-topic .two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+main#content.detail-readable .expanded-topic .two .topic-intro,
+main#content.detail-readable .expanded-topic .two .topic-keyline{max-width:900px;margin-bottom:0}
+main#content.detail-readable .expanded-topic .topic-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0;max-width:none;margin:0;padding:0;align-items:stretch;counter-reset:none}
+main#content.detail-readable .expanded-topic .topic-entries article,
+main#content.detail-readable.herbal-care-page .expanded-topic .topic-entries article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:#fff;border:1px solid var(--dr-line);border-radius:12px;padding:22px 20px;gap:4px;counter-increment:none}
+main#content.detail-readable.herbal-care-page .expanded-topic .topic-entries article::before{content:none}
+main#content.detail-readable .topic-entries article h3{margin:0 0 5px}
+main#content.detail-readable .topic-entries article .spine-detail-link{display:inline-flex;min-height:44px;align-items:center;font-size:17px;margin-top:auto;padding-top:10px}
+main#content.detail-readable .topic-entries .topic-safety-note{grid-column:1/-1}
+main#content.detail-readable .split-title{display:block;margin-bottom:20px}
+main#content.detail-readable .split-title p{max-width:850px;margin:0}
+main#content.detail-readable .symptom-list,
+main#content.detail-readable .guide-rows,
+main#content.detail-readable .insurance-diseases,
+main#content.detail-readable .insurance-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:0;margin-top:20px;max-width:none}
+main#content.detail-readable .symptom-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+main#content.detail-readable .guide-rows article,
+main#content.detail-readable .symptom-list>div,
+main#content.detail-readable .insurance-diseases>article,
+main#content.detail-readable .insurance-facts>article,
+main#content.detail-readable .flower-card-grid>article{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-width:0;min-height:0;background:#fff;border:1px solid var(--dr-line);border-radius:12px;padding:20px}
+main#content.detail-readable .guide-rows article p,main#content.detail-readable .symptom-list>div p{margin:0;line-height:1.65}
+main#content.detail-readable .guide-rows .guide-num{font-size:22px;color:var(--dr-accent);font-weight:750;line-height:1.35}
+main#content.detail-readable .symptom-list>div strong{font-weight:700;font-size:clamp(19px,2vw,23px);color:var(--dr-ink);line-height:1.45}
+main#content.detail-readable .detail-faq{max-width:none;border:0;margin-top:20px;display:grid;gap:10px}
+main#content.detail-readable .detail-faq details{border:1px solid var(--dr-line);border-radius:10px;background:#fff;padding:0 18px}
+main#content.detail-readable .detail-faq summary{font-size:var(--dr-body);font-weight:700;line-height:1.5;color:var(--dr-ink);min-height:58px;padding:16px 0;gap:14px}
+main#content.detail-readable .detail-faq details p{font-size:var(--dr-body);line-height:1.7;padding:0 0 18px;margin:0;max-width:900px}
+main#content.detail-readable .related-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+main#content.detail-readable .related-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;background:#fff;border:1px solid #cbdcf2;border-radius:8px;padding:12px 15px;font-size:17px;font-weight:650;color:var(--dr-accent);word-break:keep-all}
+main#content.detail-readable .related-links a:hover,main#content.detail-readable .dr-actions a:not(.primary):hover{background:#e7f1ff}
+main#content.detail-readable .detail-cta{padding:clamp(30px,4vw,54px) var(--detail-gutter);background:#eaf2ff;gap:20px}
+main#content.detail-readable .detail-cta p{font-size:var(--dr-note);margin:12px 0 0}
+main#content.detail-readable .detail-cta .buttons a{min-height:48px}
+main#content.detail-readable .price-section table{font-size:18px}
+main#content.detail-readable .price-section th,main#content.detail-readable .price-section td{line-height:1.6;padding:15px 13px}
+@media(max-width:1024px){
+ main#content.detail-readable{--dr-body:var(--mobile-body,20px);--dr-note:var(--mobile-note,16px)}
+ main#content.detail-readable .section h3{font-size:var(--mobile-h3,24px)}
+ main#content.detail-readable .related-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main#content.detail-readable .related-links a,main#content.detail-readable .dr-actions a,main#content.detail-readable .topic-entries article .spine-detail-link{font-size:var(--mobile-detail,19px)}
+}
+@media(max-width:740px){
+ main#content.detail-readable{--detail-gutter:max(18px,5%);}
+ main#content.detail-readable > .section{padding-block:34px}
+ main#content.detail-readable h1,main#content.detail-readable .detail-heading-row h1,main#content.detail-readable .spine-guide-header h1{font-size:clamp(30px,7.8vw,38px)}
+ main#content.detail-readable .section h2,main#content.detail-readable .detail-cta h2{font-size:clamp(27px,7vw,34px)}
+ main#content.detail-readable .section h3{font-size:clamp(21px,5.6vw,24px)}
+ main#content.detail-readable .dr-grid,main#content.detail-readable .dr-grid.dr-two,main#content.detail-readable .dr-insurance-grid,main#content.detail-readable .expanded-topic .topic-entries,main#content.detail-readable .guide-rows,main#content.detail-readable .symptom-list,main#content.detail-readable .insurance-diseases,main#content.detail-readable .insurance-facts,main#content.detail-readable .related-links{grid-template-columns:minmax(0,1fr);gap:10px}
+ main#content.detail-readable .dr-card,main#content.detail-readable .dr-insurance-grid .dr-card,main#content.detail-readable .expanded-topic .topic-entries article,main#content.detail-readable.herbal-care-page .expanded-topic .topic-entries article,main#content.detail-readable .guide-rows article,main#content.detail-readable .symptom-list>div,main#content.detail-readable .insurance-diseases>article,main#content.detail-readable .insurance-facts>article{padding:17px 16px}
+ main#content.detail-readable .dr-card .dr-num{margin-bottom:8px}
+ main#content.detail-readable .dr-callout{padding:17px 16px}
+ main#content.detail-readable .dr-actions a{flex:1 1 140px}
+ main#content.detail-readable .detail-faq details{padding-inline:15px}
+ main#content.detail-readable .section .medical-notice,main#content.detail-readable .section .ultrasound-limit{padding:12px}
+ main#content.detail-readable .related-links a{min-height:52px}
+ main#content.detail-readable .price-section table{font-size:16px}
+}
+@media(max-width:400px){
+ main#content.detail-readable .dr-actions a{flex-basis:100%}
+ main#content.detail-readable .price-section th,main#content.detail-readable .price-section td{padding:11px 7px}
+}
+
+main#content.detail-readable .detail-introduction{margin-top:18px;gap:18px;align-items:center}
+main#content.detail-readable .detail-introduction .dr-actions{margin-top:0}
+main#content.detail-readable .detail-media-strip .detail-media-aside p{font-size:var(--dr-note);line-height:1.6}
+main#content.detail-readable .insurance-facts article strong{font-size:clamp(26px,3vw,42px);font-weight:800;color:var(--dr-accent);line-height:1.25}
+main#content.detail-readable .insurance-facts article h3{font-size:21px}
+main#content.detail-readable .insurance-extra{margin-top:20px;padding:20px;border-radius:12px}
+main#content.detail-readable .topic-keyline{font-size:var(--dr-body);font-weight:600;line-height:1.6}
+main#content.detail-readable .expanded-topic,main#content.detail-readable .faq-section{scroll-margin-top:95px}
+main#content.detail-readable .dr-insurance-grid .dr-condition{overflow-wrap:anywhere}
+@media(max-width:740px){
+ main#content.detail-readable .detail-introduction .dr-actions{margin-top:15px}
+ main#content.detail-readable .detail-introduction{display:block}
+ main#content.detail-readable .detail-masthead .buttons{margin-top:15px}
+ main#content.detail-readable .spine-guide-nav a strong{font-size:var(--mobile-note,16px)}
+ main#content.detail-readable .spine-guide-nav a{min-height:62px}
+ main#content.detail-readable .flower-card-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ main#content.detail-readable .flower-card-grid>article{grid-column:auto}
+}
+@media(max-width:1024px){
+ html.kakao-inapp main#content.detail-readable .section h3{font-size:var(--mobile-h3,26px)}
+ html.kakao-inapp main#content.detail-readable .section .topic-intro,html.kakao-inapp main#content.detail-readable .simple-hero>.dr-lead{font-size:var(--mobile-body,22px)}
+}

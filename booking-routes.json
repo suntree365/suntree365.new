@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "default": "https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&lang=ko&theme=place",
+  "routes": {
+    "chuna": null,
+    "diet": null,
+    "herbal": null,
+    "pharmacopuncture": null,
+    "spine": null,
+    "traffic": null
+  }
+}
