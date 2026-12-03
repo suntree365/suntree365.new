@@ -34,6 +34,7 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
   const todayTitle=document.getElementById('today-clinic-title');
   const todayDesc=document.getElementById('today-description');
   const todayDoctors=document.getElementById('today-doctors');
+  const nextChange=document.getElementById('next-clinic-change');
   const setMode=mode=>section&&section.setAttribute('data-schedule-validation',mode);
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const colorNames=s=>escape(s).replace(/김성수|박세운|최영재/g,n=>'<span style="color:'+({'김성수':'#9D174D','박세운':'#3F6212','최영재':'#111111'}[n])+';font-weight:700">'+n+'</span>');
@@ -130,6 +131,11 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
     for(const md of Object.keys(regularHolidays[thisMonth.slice(0,4)]||annualClosures)){
       const day=thisMonth.slice(0,4)+'-'+md;
       if(day>=todayKST&&day.startsWith(thisMonth+'-')&&!map.has(day))map.set(day,null);
+    }
+    if(nextChange){
+      const next=[...map].filter(([day])=>day>todayKST).sort(([a],[b])=>a.localeCompare(b))[0];
+      nextChange.hidden=!next;
+      if(next){const [day,entry]=next;const policy=datePolicy(day);const note=policy.closed?policy.name+' 정기 휴진':entry?.note||(entry?.doctors?.length===0?'휴진':entry?.doctors?.join(' · ')||policy.name||'진료시간 변경');nextChange.textContent='다음 변경 일정: '+Number(day.slice(5,7))+'/'+Number(day.slice(8))+' · '+note;}
     }
     const rows=[...map].sort(([a],[b])=>a.localeCompare(b)).map(([day,entry])=>{
       const policy=datePolicy(day);
