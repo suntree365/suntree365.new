@@ -100,3 +100,102 @@
  html.kakao-inapp .v4-quick-grid a strong,html.kakao-inapp .v4-summary-grid dd{font-size:20px}
  html.kakao-inapp .v4-quick-grid a small,html.kakao-inapp .v4-summary-grid dt,html.kakao-inapp .v4-today-main p{font-size:17px}
 }
+
+/* Site-wide layout rhythm — 2026-12-03.
+   All full-width page bands share one responsive content rail.
+   Alternate actual visible siblings (including public information and topic navigation). */
+:root{
+  --site-content-max:1180px;
+  --site-gutter:max(18px,5%,calc((100% - var(--site-content-max))/2));
+  --site-band-white:#fff;
+  --site-band-blue:#F3F8FF;
+  --site-band-line:#DCE8F8;
+}
+main#top,main#content.detail-readable{
+  --detail-gutter:var(--site-gutter);
+  --fluid-gutter:var(--site-gutter);
+}
+main#top > section:not(.hero),
+main#content.detail-readable > :is(.section,.simple-hero,.spine-guide-header,.detail-cta,.v4-public-info,.v4-topic-nav,.v4-price-visit,.v4-update),
+main#content.detail-readable > .detail-editorial > :is(.detail-masthead,.detail-media-strip,.therapy-visual-grid){
+  box-sizing:border-box;
+  padding-inline:var(--site-gutter);
+  min-width:0;
+}
+main#top > section:not(.hero),
+main#content.detail-readable > :is(section,aside.v4-public-info,nav.v4-topic-nav){
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+/* nth-child (not nth-of-type) counts the public-info aside and topic navigation. */
+main#top > section:nth-child(odd),
+main#content.detail-readable > :is(section,aside.v4-public-info,nav.v4-topic-nav):nth-child(odd){
+  background-color:var(--site-band-blue);
+}
+main#top > section:nth-child(even),
+main#content.detail-readable > :is(section,aside.v4-public-info,nav.v4-topic-nav):nth-child(even){
+  background-color:var(--site-band-white);
+}
+main#top > section + section,
+main#content.detail-readable > :is(section,aside.v4-public-info,nav.v4-topic-nav,.v4-update):not(:first-child){
+  border-top:1px solid var(--site-band-line);
+}
+main#top > #traffic .accident-fact,
+main#top > #traffic .accident-steps li{
+  background:#fff;
+}
+/* Share the left content rail even inside the split hero; keep the photo full bleed. */
+main#top > .hero > .hero-text{
+  padding-inline-start:max(18px,5vw,calc((100vw - var(--site-content-max))/2));
+}
+@supports (width:1cqw){
+  main#top > .hero{container-type:inline-size}
+  main#top > .hero > .hero-text{
+    padding-inline-start:max(18px,5cqw,calc((100cqw - var(--site-content-max))/2));
+  }
+}
+/* Treat the introduction as the same editorial heading sequence as other sections. */
+main#top > #approach{
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+}
+main#top > #approach > .index{margin:0}
+main#top > #approach > .editorial-approach-content{max-width:100%;margin-inline:0}
+main#content.detail-readable > .v4-public-info{
+  padding-block:clamp(28px,3.2vw,44px);
+}
+main#content.detail-readable > .v4-price-visit.v4-inner{max-width:none;margin-inline:0}
+main#content.detail-readable > .detail-cta{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  align-items:center;
+}
+main#content.detail-readable > .detail-cta > *{min-width:0;max-width:100%}
+main#content.detail-readable > .detail-cta .buttons{
+  flex-wrap:wrap;
+  max-width:100%;
+  margin:0;
+}
+main#content.detail-readable > .detail-cta p,
+main#content.detail-readable > .v4-public-info li{
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+main#content.detail-readable > .v4-update{
+  background:#fff;
+  margin-inline:0;
+}
+header.header,footer{padding-inline:var(--site-gutter)}
+@media(max-width:1024px){
+  header.header .main-nav{padding-inline:var(--site-gutter)}
+  main#content.detail-readable > .detail-cta{
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+  }
+  main#content.detail-readable > .detail-cta .buttons{margin-top:4px}
+}
+@media(max-width:740px){
+  main#top > #approach{gap:12px}
+  main#content.detail-readable > .v4-public-info{padding-block:28px}
+}
