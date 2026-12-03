@@ -250,7 +250,7 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
   const links=Array.from(document.querySelectorAll('a[data-booking-category]'));
   if(!links.length)return;
   const valid=url=>{
-    try{const u=new URL(url);return u.protocol==='https:'&&u.hostname==='booking.naver.com'&&/^\/booking\/13\/bizes\/280075\/items\/\d+$/.test(u.pathname)&&!u.username&&!u.password&&!u.hash}
+    try{const u=new URL(url);return u.protocol==='https:'&&u.hostname==='booking.naver.com'&&/^\/booking\/13\/bizes\/280075(?:\/items\/\d+)?\/?$/.test(u.pathname)&&!u.username&&!u.password&&!u.hash}
     catch(_){return false}
   };
   fetch('booking-routes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(config=>{
