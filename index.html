@@ -1664,6 +1664,16 @@ main#top #research .research-note{font-size:16px;line-height:1.7;color:#405675}
         </div>
         <div class="footer-links"><a href="index.html">홈</a><a href="traffic-care.html">교통사고 진료</a><a href="index.html#team">의료진</a><a href="price.html">비급여 안내</a><a href="index.html#schedule">진료 일정</a><a href="index.html#visit">오시는 길</a></div>
       </div>
+
+        <div id="analytics-privacy" style="margin:16px 0 12px;padding:12px 0;border-top:1px solid #DCE8F8;font-size:14px;line-height:1.6">
+          <strong>홈페이지 이용 통계 설정</strong>
+          <p style="margin:6px 0">동의 시 Google Analytics를 이용하여 메인 홈페이지 방문과 일반 예약·전화·지도 링크 클릭을 통계로 확인합니다. 질환별 상세 페이지 및 환자 정보는 수집하지 않습니다. Google은 이용 통계 처리 과정에서 쿠키 및 기기 정보를 처리할 수 있습니다. 동의하지 않아도 진료 안내와 예약을 이용할 수 있습니다. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google 개인정보처리방침</a></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <button type="button" id="analytics-accept" style="font:inherit;cursor:pointer;background:#2F6FE4;color:white;border:1px solid #2F6FE4;border-radius:6px;padding:8px 14px;min-height:44px">통계 수집 동의</button>
+            <button type="button" id="analytics-decline" style="font:inherit;cursor:pointer;background:white;color:#183153;border:1px solid #BBD8FF;border-radius:6px;padding:8px 14px;min-height:44px">동의하지 않음 / 철회</button>
+            <span id="analytics-status" role="status" aria-live="polite">선택하지 않으면 통계를 수집하지 않습니다.</span>
+          </div>
+        </div>
       <small>© HAENAMU KOREAN MEDICINE CLINIC</small>
     </footer>
     <div class="mobile"><a href="tel:03180033653">전화 문의</a><a
@@ -1671,6 +1681,67 @@ main#top #research .research-note{font-size:16px;line-height:1.7;color:#405675}
       target="_blank"
       rel="noopener noreferrer" data-booking-category="general">네이버 예약 ↗</a></div>
     <script src="site.js?v=20261203-visit" defer></script>
+    <script>(()=>{
+  'use strict';
+  const ID='G-7H6MWVV2CJ', KEY='haenamu_analytics_consent_v1', HOME='https://suntree365.com/';
+  const accept=document.getElementById('analytics-accept'), decline=document.getElementById('analytics-decline'), status=document.getElementById('analytics-status');
+  if(!accept||!decline||!status)return;
+  const eligible=location.protocol==='https:'&&location.hostname==='suntree365.com'&&['/','/index.html'].includes(location.pathname)&&!location.search;
+  let active=false,loaded=false;
+  function choice(){try{return localStorage.getItem(KEY)}catch(_){return null}}
+  function save(value){try{localStorage.setItem(KEY,value)}catch(_){}}
+  function setStatus(message){status.textContent=message}
+  function source(){
+    try{
+      const host=new URL(document.referrer).hostname.toLowerCase();
+      if(host==='suntree365.com'||host==='www.suntree365.com')return '';
+      if(host==='naver.com'||host.endsWith('.naver.com'))return 'https://naver.com/';
+      if(host==='google.com'||host.endsWith('.google.com')||host==='google.co.kr'||host.endsWith('.google.co.kr'))return 'https://google.com/';
+      if(host==='kakao.com'||host.endsWith('.kakao.com')||host==='daum.net'||host.endsWith('.daum.net'))return 'https://daum.net/';
+    }catch(_){}
+    return '';
+  }
+  function start(){
+    if(!eligible){setStatus('이 주소에서는 통계를 전송하지 않습니다.');return}
+    if(loaded){setStatus('동의 저장 완료. 다음 방문부터 적용됩니다.');return}
+    active=true;loaded=true;window['ga-disable-'+ID]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments)};
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('set',{page_location:HOME,page_title:'해나무한의원 홈페이지',page_referrer:source(),allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('event','page_view',{send_to:ID,page_location:HOME,page_title:'해나무한의원 홈페이지',page_referrer:source()});
+    const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;tag.onerror=()=>setStatus('통계 태그 연결 실패. 홈페이지 이용은 가능합니다.');document.head.appendChild(tag);
+    setStatus('통계 수집 동의 상태입니다. 언제든 철회할 수 있습니다.');
+  }
+  accept.addEventListener('click',()=>{save('granted');start()});
+  decline.addEventListener('click',()=>{
+    save('denied');active=false;window['ga-disable-'+ID]=true;
+    if(loaded&&typeof window.gtag==='function')gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    for(const c of document.cookie.split(';')){
+      const name=c.trim().split('=')[0];
+      if(name==='_ga'||name.startsWith('_ga_')){
+        document.cookie=name+'=; Max-Age=0; Path=/';
+        document.cookie=name+'=; Max-Age=0; Path=/; Domain=suntree365.com';
+      }
+    }
+    setStatus('통계 수집을 거부 또는 철회했습니다.');
+  });
+  document.addEventListener('click',e=>{
+    if(!active||!eligible||typeof window.gtag!=='function')return;
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    const href=a.getAttribute('href')||'';
+    let event=null;
+    if(/^tel:/.test(href))event='phone_click';
+    else if(/^https:\/\/booking\.naver\.com\//.test(href))event='reservation_click';
+    else if(/^https:\/\/(?:map\.naver\.com|map\.kakao\.com|www\.google\.com\/maps)(?:\/|$)/.test(href))event='map_click';
+    if(event)gtag('event',event,{send_to:ID,page_location:HOME,page_title:'해나무한의원 홈페이지',page_referrer:source()});
+  },{capture:true,passive:true});
+  if(choice()==='granted')start();
+  else if(choice()==='denied')setStatus('통계 수집을 거부한 상태입니다.');
+  else window['ga-disable-'+ID]=true;
+})();</script>
     <script>(()=>{const section=document.getElementById('research');if(!section)return;const track=section.querySelector('.research-track'),prev=section.querySelector('.research-prev'),next=section.querySelector('.research-next');const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');let visible=false,hover=false,touching=false,lastInteraction=0;function step(dir){const max=track.scrollWidth-track.clientWidth;if(max<=1)return;const amount=track.firstElementChild.getBoundingClientRect().width+18;const target=dir>0&&track.scrollLeft>=max-5?0:dir<0&&track.scrollLeft<=5?max:Math.max(0,Math.min(max,track.scrollLeft+dir*amount));track.scrollTo({left:target,behavior:reduce.matches?'auto':'smooth'})}function manual(dir){lastInteraction=Date.now();step(dir)}prev.addEventListener('click',()=>manual(-1));next.addEventListener('click',()=>manual(1));track.addEventListener('pointerdown',()=>{touching=true;lastInteraction=Date.now()});function release(){if(touching){touching=false;lastInteraction=Date.now()}}window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);track.addEventListener('wheel',()=>{lastInteraction=Date.now()},{passive:true});section.addEventListener('mouseenter',()=>{hover=window.matchMedia('(hover: hover)').matches});section.addEventListener('mouseleave',()=>{hover=false});if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:0.1}).observe(track);else visible=true;setInterval(()=>{if(!reduce.matches&&visible&&!hover&&!touching&&!document.hidden&&Date.now()-lastInteraction>=5000&&!track.contains(document.activeElement)&&!section.querySelector('details[open]'))step(1)},1500)})();</script>
   </body>
 </html>
