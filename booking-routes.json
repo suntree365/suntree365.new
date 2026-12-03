@@ -1,12 +1,14 @@
 {
-  "version": 1,
-  "default": "https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&lang=ko&theme=place",
+  "version": 2,
+  "default": "https://booking.naver.com/booking/13/bizes/280075",
   "routes": {
-    "chuna": null,
-    "diet": null,
-    "herbal": null,
-    "pharmacopuncture": null,
-    "spine": null,
-    "traffic": null
+    "all": "https://booking.naver.com/booking/13/bizes/280075",
+    "general": "https://booking.naver.com/booking/13/bizes/280075/items/3228016",
+    "traffic": "https://booking.naver.com/booking/13/bizes/280075/items/8289358",
+    "diet": "https://booking.naver.com/booking/13/bizes/280075/items/8289404",
+    "herbal": "https://booking.naver.com/booking/13/bizes/280075/items/8289413",
+    "spine": "https://booking.naver.com/booking/13/bizes/280075/items/3228016",
+    "chuna": "https://booking.naver.com/booking/13/bizes/280075/items/3228016",
+    "pharmacopuncture": "https://booking.naver.com/booking/13/bizes/280075/items/3228016"
   }
 }
