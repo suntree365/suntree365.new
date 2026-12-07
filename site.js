@@ -120,7 +120,8 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
     const name=calendar?.[md]||annualClosures[md]||null;
     const day=new Date(date+'T00:00:00Z').getUTCDay();
     const closed=closedNames.has(name);
-    const hours=day===0||name?holidayHours:day===6?'09:30–16:00 · 접수 15:30까지 · 점심 13–14시':'09:30–20:00 · 접수 19:30까지 · 점심 13–14시';
+    const substitute=!!name&&name.includes('대체공휴일')&&day!==0&&day!==6;
+    const hours=substitute?'09:30–20:00 · 접수 19:30까지 · 점심 13–14시':day===0||name?holidayHours:day===6?'09:30–16:00 · 접수 15:30까지 · 점심 13–14시':'09:30–20:00 · 접수 19:30까지 · 점심 13–14시';
     return {name,closed,hours,verified:!!calendar||!!annualClosures[md]};
   };
   const todayPolicy=datePolicy(todayKST);
