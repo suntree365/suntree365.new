@@ -113,7 +113,7 @@
     footer a{text-decoration:none;font-weight:700}
 
     /* 휴대폰 아래 고정 버튼 */
-    .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:.78rem;font-weight:700;color:var(--ink);padding:6px 0;border-radius:12px}
     .dock a.main{background:var(--pink);color:#fff}
     .dock svg{width:22px;height:22px}
@@ -121,7 +121,7 @@
       .dock{display:none} footer{padding-bottom:40px}
       .hero{padding:70px 0 80px} .hero h1{font-size:2.9rem}
       .cta{grid-template-columns:1fr 1fr;max-width:560px}
-      .contact .cta{grid-template-columns:1fr 1fr 1fr}
+      .contact .cta{grid-template-columns:1fr 1fr}
     }
     @media(max-width:380px){.howto{grid-template-columns:1fr}.hero h1{font-size:2rem}}
   </style>
@@ -138,9 +138,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#03c75a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>
           네이버로 상담 예약
         </a>
-        <a class="btn btn-line" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-          비대면 재처방 문진표
+        <a class="btn btn-line" href="tel:031-8003-3653">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화 문의 031-8003-3653
         </a>
       </div>
     </div>
@@ -152,7 +152,7 @@
       <a class="chip" href="#howto">복용 방법</a>
       <a class="chip" href="#changes">몸의 변화</a>
       <a class="chip" href="#faq">자주 묻는 질문</a>
-      <a class="chip" href="#contact">문의·재처방</a>
+      <a class="chip" href="#contact">문의·예약</a>
     </div>
   </nav>
 
@@ -250,11 +250,6 @@
         <summary>요요가 걱정돼요<span class="vbadge">영상</span></summary>
         <div class="a"><p>감량 후 유지가 걱정되는 분들을 위해 <b>‘요요방지환’</b> 프로그램을 운영하고 있습니다. 복용이 끝날 때쯤 원장님과 상담해 주세요.</p></div>
       </details>
-
-      <details class="faq" data-shorts="">
-        <summary>비대면으로 재처방 받을 수 있나요?<span class="vbadge">영상</span></summary>
-        <div class="a"><p>네, 가능합니다. <a href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener"><b>비대면 재처방 문진표</b></a>를 작성해 주시면 확인 후 처방을 도와드립니다.</p></div>
-      </details>
     </section>
 
     <section id="contact">
@@ -263,7 +258,6 @@
         <p>복용 중 불편하거나 궁금한 점은 편하게 연락 주세요.</p>
         <div class="cta">
           <a class="btn btn-white" href="tel:031-8003-3653">📞 전화 상담</a>
-          <a class="btn btn-line" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener">📝 재처방 문진표</a>
           <a class="btn btn-line" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener">📅 네이버 예약</a>
         </div>
       </div>
@@ -277,8 +271,7 @@
 
   <nav class="dock" aria-label="빠른 연락">
     <a href="tel:031-8003-3653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
-    <a class="main" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>재처방 문진표</a>
-    <a href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>상담 예약</a>
+    <a class="main" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>상담 예약</a>
   </nav>
 
   <div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-label="영상 보기">
