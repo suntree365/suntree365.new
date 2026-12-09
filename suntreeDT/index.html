@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>동탄 해나무한의원 | 꽃길 다이어트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --main-color: #ff8fa3; /* 꽃길 메인 핑크 */
+            --sub-color: #fff0f3;  /* 연한 핑크 배경 */
+            --white: #ffffff;
+            --text-dark: #333;
+            --accent-color: #ff4d6d;
+            --header-gradient: linear-gradient(135deg, #ff6b81 0%, #ff8fa3 100%); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #fcfcfc; color: var(--text-dark); line-height: 1.6; }
+
+        /* 1. 대문 (헤더) */
+        .main-header {
+            background: var(--header-gradient);
+            width: 100%;
+            padding: 70px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .clinic-name { 
+            font-size: 1.3rem; 
+            font-weight: 500; 
+            margin-bottom: 15px; 
+            opacity: 1; 
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15); 
+        }
+        .main-title { 
+            font-size: 2.8rem; 
+            font-weight: 700; 
+            margin-bottom: 35px; 
+            line-height: 1.2;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+        }
+        .main-title span { color: #fff; }
+
+        /* 버튼 그룹 */
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .btn-link {
+            background-color: white; color: var(--accent-color); padding: 16px 35px;
+            border-radius: 50px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+            text-decoration: none; width: 100%; max-width: 300px; justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: 0.3s;
+            font-size: 1rem;
+        }
+        .btn-link.survey { background-color: var(--accent-color); color: white; }
+        .btn-link:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .btn-link i { font-size: 1.2rem; }
+
+        /* 2. 탭 내비게이션 - 컴팩트한 가운데 정렬로 수정 */
+        .tab-nav {
+            display: flex; justify-content: center; background: white;
+            border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100;
+        }
+        .tab-item {
+            padding: 18px 25px; /* 넓은 화면 기준 컴팩트한 클릭 영역 */
+            cursor: pointer; font-weight: 500; color: #888;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            transition: 0.3s; border-bottom: 3px solid transparent; font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .tab-item i { font-size: 1.1rem; }
+        .tab-item.active { color: var(--accent-color); border-bottom: 3px solid var(--accent-color); font-weight: 700; }
+
+        /* 3. 콘텐츠 영역 */
+        .content-container { max-width: 800px; margin: 20px auto; padding: 0 15px; min-height: 450px; }
+        .tab-content { display: none; background: var(--white); padding: 30px 20px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 디자인 요소 */
+        .info-card { background: var(--sub-color); border-radius: 20px; padding: 25px; margin-bottom: 20px; border-left: 6px solid var(--main-color); }
+        .info-card h3 { margin-bottom: 12px; color: var(--accent-color); display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
+        .info-card p { font-size: 0.95rem; margin-bottom: 5px; }
+        
+        .spec-box { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .spec-item { background: white; padding: 20px; border-radius: 15px; text-align: center; border: 1.5px solid #ffe5ec; }
+        .spec-item strong { display: block; font-size: 1.6rem; color: var(--accent-color); margin-bottom: 5px; }
+        .spec-item span { font-size: 0.85rem; color: #777; }
+
+        .faq-item { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #f5f5f5; }
+        .faq-q { font-weight: 700; color: var(--accent-color); margin-bottom: 8px; display: block; font-size: 1rem; }
+        .faq-a { font-size: 0.9rem; color: #666; line-height: 1.7; }
+
+        /* 4. 하단 내비게이션 */
+        .page-footer { max-width: 800px; margin: 10px auto 60px; display: flex; justify-content: space-between; padding: 0 15px; gap: 15px; }
+        .btn-page {
+            flex: 1;
+            background: white; border: 1.5px solid var(--main-color); padding: 16px; border-radius: 15px;
+            cursor: pointer; font-weight: bold; color: var(--main-color); transition: 0.2s;
+            font-size: 1rem;
+        }
+        .btn-page:hover { background: var(--sub-color); }
+        .btn-page.next { background: var(--main-color); color: white; border: none; }
+        .btn-page.next:hover { background: var(--accent-color); }
+
+        /* 모바일 최적화 세부 조정 */
+        @media (max-width: 600px) {
+            .main-header { padding: 50px 20px; }
+            .clinic-name { font-size: 1.1rem; }
+            .main-title { font-size: 2rem; margin-bottom: 30px; }
+            .spec-box { grid-template-columns: 1fr; }
+            
+            /* 모바일에서 탭 메뉴 여백 축소 */
+            .tab-item { padding: 15px 12px; } 
+            .tab-item span { font-size: 0.8rem; }
+            
+            .info-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="clinic-name">동탄 해나무한의원</div>
+        <h1 class="main-title">간편하게 성공하는<br><span> 꽃길 다이어트</span></h1>
+        <div class="btn-group">
+            <a href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&lang=ko&theme=place" class="btn-link" target="_blank">
+                <i class="fa-solid fa-calendar-check" style="color:#03c75a"></i> 네이버 상담 예약하기
+            </a>
+            <a href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/edit" class="btn-link survey" target="_blank">
+                <i class="fa-solid fa-file-signature"></i> 비대면 재처방 문진표 작성
+            </a>
+        </div>
+    </header>
+
+    <nav class="tab-nav">
+        <div class="tab-item active" onclick="openTab(0)">
+            <i class="fa-solid fa-star"></i>
+            <span>프로그램 소개</span>
+        </div>
+        <div class="tab-item" onclick="openTab(1)">
+            <i class="fa-solid fa-pills"></i>
+            <span>복용 방법</span>
+        </div>
+        <div class="tab-item" onclick="openTab(2)">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>주의 사항</span>
+        </div>
+        <div class="tab-item" onclick="openTab(3)">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>자주 묻는 질문</span>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <section id="tab0" class="tab-content active">
+            <h2 style="margin-bottom:20px;">왜 '꽃길환' 인가요?</h2>
+            <div class="info-card">
+                <h3>첨가물 없는 100% 생약성분</h3>
+                <p>나복자, 단삼, 맥문동, 마황, 의이인 등 <strong>엄선된 100% 생약</strong>으로만 만들어 안심하고 복용할 수 있습니다.</p>
+                <p>해나무한의원에서 처방부터 조제, 포장까지 모든 과정을 원장이 직접 관리하여 부작용과 내성 걱정을 줄였습니다.</p>
+            </div>
+            <div class="spec-box">
+                <div class="spec-item">
+                    <span>가장 편안한 목넘김</span>
+                    <strong>3 mm</strong>
+                    <span>초소형 사이즈</span>
+                </div>
+                <div class="spec-item">
+                    <span>언제 어디서나 간편하게</span>
+                    <strong>3 g</strong>
+                    <span>소형 스틱 파우치</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <h3>식단/운동 스트레스 없는 감량</h3>
+                <p>가혹한 식단 조절이나 무리한 운동 없이도 체계적인 효과를 경험할 수 있습니다.</p>
+                <ul style="margin-left: 20px; margin-top: 10px; font-size: 0.95rem;">
+                    <li><strong>식욕 억제:</strong> 자연스러운 공복감 해소</li>
+                    <li><strong>지방 분해:</strong> 체지방 위주의 연소 유도</li>
+                    <li><strong>순환 개선:</strong> 신진대사를 원활하게 촉진</li>
+                    <li><strong>노폐물 배출:</strong> 몸속 독소와 부기 완화</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tab1" class="tab-content">
+            <h2 style="margin-bottom:20px;">꽃길을 걷는 가장 쉬운 약속</h2>
+            <div class="info-card" style="text-align: center; border-left: none; border-bottom: 5px solid var(--main-color);">
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">하루 <strong>3번</strong>, 식사 <strong>1시간 전</strong></p>
+                <p><strong>물 500ml와 함께</strong> 복용하는 것이 가장 효과적입니다.</p>
+                <p style="margin-top: 5px; color: #666;">* 아침에는 <strong>기상 직후 1포</strong> 복용을 권장합니다.</p>
+            </div>
+            <div class="info-card">
+                <h3>복용 및 식습관 가이드</h3>
+                <p>1. <strong>식단 변경은 불필요</strong>합니다. 평소 드시던 식단을 유지하되 <strong>양만 절반으로</strong> 줄여주세요.</p>
+                <p>2. <strong>과일과 건강기능식품</strong>은 꽃길환의 효과에 집중하기 위해 다이어트 기간에만 섭취를 잠시 멈춰주세요.</p>
+                <p>3. <strong>충분한 수분 섭취(하루 2L 이상)</strong>는 대사량을 높이고 초기 반응을 완화하는 데 필수적입니다.</p>
+                <p>4. 처방받아 복용 중인 만성질환 약(혈압, 당뇨 등)은 중단 없이 드셔도 괜찮습니다.</p>
+            </div>
+        </section>
+
+        <section id="tab2" class="tab-content">
+            <h2 style="margin-bottom:20px;">몸의 변화에 놀라지 마세요!</h2>
+            <div class="info-card">
+                <h3>정상적인 대사 증폭 반응</h3>
+                <p>복용 초기에 나타날 수 있는 <strong>어지럼증, 입마름, 변비, 불면, 두근거림</strong> 등은 체지방이 분해되며 발생하는 '케톤' 현상입니다.</p>
+                <p>이는 몸이 열심히 운동하고 있다는 <strong>정상적인 신호</strong>이므로 안심하셔도 됩니다.</p>
+                <p style="margin-top: 10px; font-weight: 500;">💡 <strong>증상 완화법:</strong> 물을 충분히 마셔주시고, 증상이 심할 경우 <strong>반 포씩 복용</strong>하며 천천히 적응해 주세요.</p>
+            </div>
+            <div class="info-card" style="border-left-color: #ffb3c1;">
+                <h3>수면 및 음주 관련</h3>
+                <p>저녁 약 복용 후 잠이 잘 오지 않는다면, 복용 시간을 <strong>오후 4~5시경</strong>으로 앞당겨주세요.</p>
+                <p>피치 못할 술자리가 있다면 <strong>안주 섭취량을 평소의 절반</strong>으로 조절해 주시는 것이 좋습니다.</p>
+            </div>
+        </section>
+
+        <section id="tab3" class="tab-content">
+            <h2 style="margin-bottom:20px;">자주 묻는 질문</h2>
+            <div class="faq-item">
+                <span class="faq-q">Q. 다이어트 기간은 어느 정도가 적당할까요?</span>
+                <span class="faq-a">보통 <strong>2개월 단위</strong>로 목표를 설정하며, 몸에 무리가 가지 않는 선에서 <strong>최대 6개월까지</strong> 진행하는 것을 권장합니다.</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">Q. 요요 현상이 걱정됩니다.</span>
+                <span class="faq-a">감량 성공 후 체중 유지가 힘드시거나 요요가 걱정되는 분들을 위해 <strong>'요요방지환'</strong> 프로그램을 운영하고 있습니다. 종료 후 원장님과 상담해 주세요.</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">Q. 비대면으로 재처방이 가능한가요?</span>
+                <span class="faq-a">네, 가능합니다. 홈페이지 상단의 <strong>'비대면 재처방 문진표'</strong>를 작성해 주시면 확인 후 안전하게 처방을 도와드립니다.</span>
+            </div>
+        </section>
+    </div>
+
+    <div class="page-footer">
+        <button class="btn-page" onclick="prevTab()">← 이전 안내</button>
+        <button class="btn-page next" onclick="nextTab()">다음 안내 →</button>
+    </div>
+
+    <script>
+        let currentTab = 0;
+        const tabs = document.querySelectorAll('.tab-item');
+        const contents = document.querySelectorAll('.tab-content');
+
+        function openTab(index) {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+            currentTab = index;
+            
+            const scrollTarget = window.innerWidth < 600 ? 180 : 220;
+            window.scrollTo({ top: scrollTarget, behavior: 'smooth' });
+        }
+
+        function nextTab() {
+            if (currentTab < tabs.length - 1) openTab(currentTab + 1);
+            else openTab(0);
+        }
+
+        function prevTab() {
+            if (currentTab > 0) openTab(currentTab - 1);
+            else openTab(tabs.length - 1);
+        }
+    </script>
+</body>
+</html>
