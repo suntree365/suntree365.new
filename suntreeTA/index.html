@@ -16,7 +16,6 @@
       --radius:20px; --shadow:0 10px 30px rgba(23,58,44,.07);
     }
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html{scroll-behavior:smooth;scroll-padding-top:70px}
     body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;word-break:keep-all}
     a{color:inherit}
     b,strong{font-weight:700;color:var(--forest)}
@@ -48,8 +47,12 @@
     .chip{flex:none;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--gold-line);font-size:.92rem;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
     .chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
 
-    section{padding:46px 0 6px}
-    .eyebrow{font-size:.8rem;font-weight:700;color:var(--gold);letter-spacing:2px}
+    section{padding:34px 0 4px}
+    section>h2::before{content:"";display:block;width:32px;height:2px;background:var(--gold);margin-bottom:14px}
+    /* 내려 볼 때 살짝 떠오르는 효과 */
+    .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .rv.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
     h2{font-family:'Noto Serif KR',serif;font-size:1.6rem;line-height:1.45;font-weight:700;margin:6px 0 20px;color:var(--forest)}
     .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-bottom:14px}
     .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px;color:var(--ink)}
@@ -206,7 +209,6 @@
   <main class="wrap">
 
     <section id="eight">
-      <div class="eyebrow">WHY 8 WEEKS</div>
       <h2>사고 후 처음 8주가<br>가장 중요합니다</h2>
       <div class="key">
         <div class="big">후유증이 남지 않도록<br><span>8주 동안 꾸준히</span> 치료받으세요</div>
@@ -231,7 +233,6 @@
     </section>
 
     <section id="paper">
-      <div class="eyebrow">DIAGNOSIS</div>
       <h2>4주 뒤에도 이어서<br>8주까지 치료받으세요</h2>
       <div class="card">
         <ol class="timeline">
@@ -286,7 +287,6 @@
     </section>
 
     <section id="visit">
-      <div class="eyebrow">VISIT</div>
       <h2>입원보다 통원 치료를<br>선택하는 분이 늘고 있습니다</h2>
       <div class="card">
         <p>최근 바뀐 교통사고 배상 제도에서는 예전처럼 마지막에 받는 <b>‘합의금’의 개념이 사라지고 있습니다.</b></p>
@@ -297,7 +297,6 @@
     </section>
 
     <section id="care">
-      <div class="eyebrow">TREATMENT</div>
       <h2>한 번 오실 때<br>충분히 치료해 드립니다</h2>
       <div class="treat">
         <div class="card"><h3>추나 요법</h3><p>사고 충격으로 틀어진 척추와 관절의 균형을 바로잡아 움직임을 편하게 합니다.</p></div>
@@ -308,7 +307,6 @@
     </section>
 
     <section id="faq">
-      <div class="eyebrow">FAQ</div>
       <h2>자주 묻는 질문</h2>
       <details class="faq">
         <summary>처음 올 때 무엇을 준비하나요?</summary>
@@ -329,7 +327,6 @@
     </section>
 
     <section id="info">
-      <div class="eyebrow">INFORMATION</div>
       <h2>진료시간 · 오시는 길</h2>
       <div class="card">
         <h3>진료시간</h3>
@@ -374,20 +371,51 @@
   </nav>
 
   <script>
-    // 스크롤 위치에 맞춰 바로가기 메뉴 표시
-    var chips = document.querySelectorAll('.chip');
-    var secs = Array.prototype.map.call(chips, function (c) { return document.querySelector(c.getAttribute('href')); });
-    function onScroll() {
-      var y = window.scrollY + 120, cur = 0;
-      secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
-      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = secs.length - 1;
-      chips.forEach(function (c, i) {
-        var on = i === cur;
-        if (on && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest' });
-        c.classList.toggle('on', on);
+    // 위 메뉴: 누르면 해당 내용으로 부드럽게 이동
+    var nav = document.querySelector('.chips'), bar = nav.querySelector('.wrap');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var secs = chips.map(function (c) { return document.querySelector(c.getAttribute('href')); });
+    var moving = false, settle;
+    function setOn(i) {
+      chips.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+      var c = chips[i];
+      bar.scrollTo({ left: c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+    }
+    function goTo(el) {
+      var top = el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 10;
+      moving = true;
+      if (document.documentElement.scrollHeight > window.innerHeight + 4) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      clearTimeout(settle); settle = setTimeout(function () { moving = false; }, 1200);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var el = document.querySelector(a.getAttribute('href'));
+        if (!el) return;
+        e.preventDefault();
+        var i = chips.indexOf(a);
+        if (i < 0) i = secs.findIndex(function (s) { return s.contains(el); });
+        if (i >= 0) setOn(i);
+        goTo(el);
       });
+    });
+    var cur = 0;
+    function onScroll() {
+      if (moving) { clearTimeout(settle); settle = setTimeout(function () { moving = false; }, 150); return; }
+      var y = window.scrollY + nav.offsetHeight + 40, n = 0;
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top + window.scrollY <= y) n = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) n = secs.length - 1;
+      if (n !== cur) { cur = n; setOn(n); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    // 카드가 화면에 들어올 때 부드럽게 나타나기
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('main .card, main .key, main .calc, main .facts, main .faq, main .note, main .contact').forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+    }
 
     // 내 날짜 계산기
     (function () {
