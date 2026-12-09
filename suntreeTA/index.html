@@ -82,6 +82,38 @@
     .note{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:16px;padding:16px 18px;font-size:.96rem;color:#5b4a2e;margin-bottom:14px}
     .note b{color:#5b4a2e}
 
+
+    /* 이럴 때 멈추기 쉬워요 */
+    .stops{list-style:none}
+    .stops li{padding:14px 0;border-top:1px solid #f1ede5}
+    .stops li:first-child{border-top:0;padding-top:2px}
+    .stops .q{font-weight:700;color:var(--ink)}
+    .stops .q::before{content:"✕";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f7e9e6;color:#b4513f;font-size:.75rem;font-weight:800;margin-right:8px;vertical-align:1px}
+    .stops .ans{color:#43484d;margin-top:4px;padding-left:30px}
+
+    /* 내 날짜 계산기 */
+    .calc{background:#fff;border:1.5px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-bottom:14px}
+    .calc h3{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+    .calc .sub{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+    .calc label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+    .calc input{width:100%;min-height:52px;font:inherit;font-size:17px;padding:0 14px;border:1.5px solid var(--gold-line);border-radius:12px;background:#fdfbf7;color:var(--ink)}
+    .calc input:focus{outline:2px solid var(--forest);outline-offset:1px}
+    .res{display:none;margin-top:16px}
+    .res.show{display:block}
+    .today{background:var(--forest);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+    .today b{color:#e2c48f;font-size:1.25rem}
+    .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden;position:relative}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,#d2b07a,#e2c48f);border-radius:99px;width:0;transition:width .5s}
+    .bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.6)}
+    .barlbl{display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.7);margin-top:4px}
+    .dates{list-style:none}
+    .dates li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f1ede5}
+    .dates li:last-child{border-bottom:0}
+    .dates span{color:#4d5257}
+    .dates b{white-space:nowrap}
+    .dates li.must b{color:#b4513f}
+    .msg{margin-top:10px;font-size:.95rem;color:#5b4a2e;background:var(--gold-soft);border-radius:12px;padding:12px 14px}
+
     /* 보험 안내 */
     .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
     .fact{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 14px;text-align:center}
@@ -189,6 +221,14 @@
         <h3><span class="num">2</span>초기 치료가 회복을 좌우합니다</h3>
         <p>근육과 인대가 다친 직후 꾸준히 치료받는 것이 통증이 굳어지지 않게 하는 가장 좋은 방법입니다. 바쁘시더라도 <b>정해진 날짜에 빠짐없이</b> 내원해 주세요.</p>
       </div>
+      <div class="card">
+        <h3>이럴 때 치료를 멈추기 쉬워요</h3>
+        <ul class="stops">
+          <li><div class="q">“이제 별로 안 아픈데…”</div><div class="ans">통증은 좋아졌다 나빠졌다를 반복합니다. 덜 아플 때가 오히려 <b>마무리 치료가 필요한 때</b>입니다.</div></li>
+          <li><div class="q">“요즘 너무 바빠서…”</div><div class="ans">평일 저녁 8시까지, 토·일요일에도 진료합니다. 예약하시면 기다리지 않고 치료받으실 수 있습니다.</div></li>
+          <li><div class="q">“진단서 날짜를 놓쳤어요”</div><div class="ans">4주가 지나면 치료가 끊길 수 있습니다. 아래 <a href="#mydate"><b>내 날짜 계산기</b></a>로 미리 확인해 두세요.</div></li>
+        </ul>
+      </div>
     </section>
 
     <section id="paper">
@@ -215,6 +255,21 @@
             <p>진단서를 제때 내면 이어서 8주 정도까지 치료를 받으실 수 있습니다.</p>
           </li>
         </ol>
+      </div>
+      <div class="calc" id="mydate">
+        <h3>📅 내 날짜 계산기</h3>
+        <p class="sub">사고 날짜를 넣으면 진단서 마감일과 8주 치료 일정을 알려 드려요.</p>
+        <label for="acc">사고 난 날짜</label>
+        <input type="date" id="acc">
+        <div class="res" id="res">
+          <div class="today" id="today"></div>
+          <ul class="dates">
+            <li><span>데스크에 진단서 요청</span><b id="d21"></b></li>
+            <li class="must"><span>진단서 제출 마감 (4주)</span><b id="d28"></b></li>
+            <li><span>8주 치료 마무리</span><b id="d56"></b></li>
+          </ul>
+          <p class="msg" id="msg"></p>
+        </div>
       </div>
       <div class="note">⏰ <b>4주가 지나 버리면 치료가 끊길 수 있습니다.</b> 날짜를 꼭 기억하시고, 4주 전에 데스크에 말씀해 주세요.</div>
 
@@ -335,6 +390,38 @@
       });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    // 내 날짜 계산기
+    (function () {
+      var inp = document.getElementById('acc'); if (!inp) return;
+      var W = ['일','월','화','수','목','금','토'];
+      function day0(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+      function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+      function fmt(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + W[d.getDay()] + ')'; }
+      var t = new Date(), mm = String(t.getMonth() + 1).padStart(2, '0'), dd = String(t.getDate()).padStart(2, '0');
+      inp.max = t.getFullYear() + '-' + mm + '-' + dd;
+      function run() {
+        var v = inp.value, res = document.getElementById('res');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { res.classList.remove('show'); return; }
+        var p = v.split('-'), a = new Date(+p[0], +p[1] - 1, +p[2]), today = day0(new Date());
+        var n = Math.round((today - a) / 86400000) + 1;
+        if (n < 1) { res.classList.remove('show'); return; }
+        document.getElementById('d21').textContent = fmt(add(a, 21)) + '까지';
+        document.getElementById('d28').textContent = fmt(add(a, 28)) + ' 전';
+        document.getElementById('d56').textContent = fmt(add(a, 56)) + '쯤';
+        var wk = Math.ceil(n / 7), pct = Math.min(100, n / 56 * 100);
+        document.getElementById('today').innerHTML = '오늘은 사고 <b>' + n + '일째</b>' + (n <= 56 ? ', <b>' + wk + '주차</b>예요.' : '예요.') +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="barlbl"><span>사고</span><span>4주</span><span>8주</span></div>';
+        var m;
+        if (n <= 21) m = '지금이 가장 중요한 집중 치료 시기예요. 빠짐없이 내원해 주세요.';
+        else if (n <= 28) m = '진단서 마감이 다가왔어요. 다음 내원 때 꼭 데스크에 진단서를 요청해 주세요.';
+        else if (n <= 56) m = '진단서를 내셨다면 8주까지 꾸준히 이어 가세요. 아직 안 내셨다면 바로 데스크에 말씀해 주세요.';
+        else m = '8주가 지났어요. 아직 불편하시면 진료 때 원장님과 상담해 주세요.';
+        document.getElementById('msg').textContent = m;
+        res.classList.add('show');
+      }
+      inp.addEventListener('change', run); inp.addEventListener('input', run);
+    })();
   </script>
 </body>
 </html>
