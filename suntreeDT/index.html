@@ -1,272 +1,327 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>동탄 해나무한의원 | 꽃길 다이어트</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --main-color: #ff8fa3; /* 꽃길 메인 핑크 */
-            --sub-color: #fff0f3;  /* 연한 핑크 배경 */
-            --white: #ffffff;
-            --text-dark: #333;
-            --accent-color: #ff4d6d;
-            --header-gradient: linear-gradient(135deg, #ff6b81 0%, #ff8fa3 100%); 
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>꽃길 다이어트 복용 안내 | 동탄 해나무한의원</title>
+  <meta name="description" content="해나무한의원 꽃길환 처방을 받으신 분을 위한 복용 방법, 몸의 변화, 자주 묻는 질문 안내입니다.">
+  <meta name="theme-color" content="#ff6b81">
+  <link rel="icon" href="../logo2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ff6b81; --pink-deep:#e8445f; --pink-soft:#fff1f3; --pink-line:#ffd9df;
+      --green:#03c75a; --ink:#2b2b2f; --muted:#6b6b73; --bg:#fbf8f6; --card:#fff;
+      --radius:22px; --shadow:0 8px 28px rgba(60,20,30,.06);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;scroll-padding-top:70px}
+    body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;word-break:keep-all}
+    a{color:inherit}
+    .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Noto Sans KR', sans-serif; background-color: #fcfcfc; color: var(--text-dark); line-height: 1.6; }
+    /* 첫 화면 */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#ff8fa3 0%,#ff6b81 55%,#f2557a 100%);color:#fff;padding:44px 0 56px;border-radius:0 0 36px 36px}
+    .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+    .hero::before{width:280px;height:280px;right:-90px;top:-80px}
+    .hero::after{width:180px;height:180px;left:-70px;bottom:-60px}
+    .hero .wrap{position:relative;z-index:1}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:500;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px}
+    .brand img{width:20px;height:20px;border-radius:50%;background:#fff}
+    .hero h1{font-size:2.3rem;line-height:1.25;font-weight:800;margin:20px 0 12px;letter-spacing:-1px}
+    .hero h1 em{font-style:normal;display:block;font-size:1.05rem;font-weight:500;opacity:.92;letter-spacing:0;margin-bottom:6px}
+    .hero p.lead{font-size:1.02rem;opacity:.95;margin-bottom:26px}
+    .cta{display:grid;gap:10px;max-width:420px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:16px;font-weight:700;font-size:1.02rem;text-decoration:none;transition:transform .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-white{background:#fff;color:var(--pink-deep);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .btn-line{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+    .btn svg{width:22px;height:22px;flex:none}
 
-        /* 1. 대문 (헤더) */
-        .main-header {
-            background: var(--header-gradient);
-            width: 100%;
-            padding: 70px 20px;
-            text-align: center;
-            color: white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        
-        .clinic-name { 
-            font-size: 1.3rem; 
-            font-weight: 500; 
-            margin-bottom: 15px; 
-            opacity: 1; 
-            letter-spacing: -0.5px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.15); 
-        }
-        .main-title { 
-            font-size: 2.8rem; 
-            font-weight: 700; 
-            margin-bottom: 35px; 
-            line-height: 1.2;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.2); 
-        }
-        .main-title span { color: #fff; }
+    /* 바로가기 메뉴 */
+    .chips{position:sticky;top:0;z-index:50;background:rgba(251,248,246,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #f0e6e6}
+    .chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
+    .chips .wrap::-webkit-scrollbar{display:none}
+    .chip{flex:none;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--pink-line);font-size:.92rem;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+    .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
 
-        /* 버튼 그룹 */
-        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        .btn-link {
-            background-color: white; color: var(--accent-color); padding: 16px 35px;
-            border-radius: 50px; font-weight: 700; display: flex; align-items: center; gap: 10px;
-            text-decoration: none; width: 100%; max-width: 300px; justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: 0.3s;
-            font-size: 1rem;
-        }
-        .btn-link.survey { background-color: var(--accent-color); color: white; }
-        .btn-link:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
-        .btn-link i { font-size: 1.2rem; }
+    section{padding:40px 0 8px}
+    .eyebrow{font-size:.85rem;font-weight:700;color:var(--pink);letter-spacing:.5px}
+    h2{font-size:1.6rem;line-height:1.35;font-weight:800;margin:4px 0 18px;letter-spacing:-.5px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-bottom:14px}
+    .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .card p{color:#45454c}
+    .card p+p{margin-top:8px}
+    .dot{width:30px;height:30px;border-radius:10px;background:var(--pink-soft);display:inline-grid;place-items:center;font-size:1rem;flex:none}
 
-        /* 2. 탭 내비게이션 - 컴팩트한 가운데 정렬로 수정 */
-        .tab-nav {
-            display: flex; justify-content: center; background: white;
-            border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100;
-        }
-        .tab-item {
-            padding: 18px 25px; /* 넓은 화면 기준 컴팩트한 클릭 영역 */
-            cursor: pointer; font-weight: 500; color: #888;
-            display: flex; flex-direction: column; align-items: center; gap: 5px;
-            transition: 0.3s; border-bottom: 3px solid transparent; font-size: 0.95rem;
-            white-space: nowrap;
-        }
-        .tab-item i { font-size: 1.1rem; }
-        .tab-item.active { color: var(--accent-color); border-bottom: 3px solid var(--accent-color); font-weight: 700; }
+    /* 소개 */
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 14px;text-align:center}
+    .stat b{display:block;font-size:2rem;font-weight:800;color:var(--pink);line-height:1.2}
+    .stat span{font-size:.88rem;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{background:var(--pink-soft);color:var(--pink-deep);font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:10px}
 
-        /* 3. 콘텐츠 영역 */
-        .content-container { max-width: 800px; margin: 20px auto; padding: 0 15px; min-height: 450px; }
-        .tab-content { display: none; background: var(--white); padding: 30px 20px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
-        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+    /* 복용 방법 */
+    .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .step{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 8px;text-align:center}
+    .step .ico{font-size:1.9rem;line-height:1}
+    .step b{display:block;font-size:1.15rem;font-weight:800;margin-top:8px}
+    .step span{font-size:.85rem;color:var(--muted)}
+    .note{background:var(--pink-soft);border-radius:16px;padding:14px 18px;font-size:.95rem;color:#5a3a40;margin-bottom:14px}
+    ol.rules{list-style:none;counter-reset:r}
+    ol.rules li{counter-increment:r;position:relative;padding:14px 0 14px 44px;border-top:1px solid #f3ecec}
+    ol.rules li:first-child{border-top:0;padding-top:4px}
+    ol.rules li::before{content:counter(r);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+    ol.rules li:first-child::before{top:4px}
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* 몸의 변화 */
+    .symptoms{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+    .symptoms span{background:#fff;border:1px solid var(--pink-line);border-radius:99px;padding:6px 14px;font-size:.95rem}
+    .tip{border-left:4px solid var(--pink);padding-left:14px;margin-top:12px}
+    .warn{background:#fff8e6;border-radius:16px;padding:16px 18px;font-size:.95rem;color:#6a5310;margin-bottom:14px}
 
-        /* 디자인 요소 */
-        .info-card { background: var(--sub-color); border-radius: 20px; padding: 25px; margin-bottom: 20px; border-left: 6px solid var(--main-color); }
-        .info-card h3 { margin-bottom: 12px; color: var(--accent-color); display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
-        .info-card p { font-size: 0.95rem; margin-bottom: 5px; }
-        
-        .spec-box { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
-        .spec-item { background: white; padding: 20px; border-radius: 15px; text-align: center; border: 1.5px solid #ffe5ec; }
-        .spec-item strong { display: block; font-size: 1.6rem; color: var(--accent-color); margin-bottom: 5px; }
-        .spec-item span { font-size: 0.85rem; color: #777; }
+    /* 자주 묻는 질문 */
+    .faq{background:#fff;border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+    .faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:700;position:relative;font-size:1.02rem}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::before{content:"Q";color:var(--pink);font-weight:800;margin-right:8px}
+    .faq summary::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;border-right:2.5px solid #bbb;border-bottom:2.5px solid #bbb;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+    .faq[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+    .faq .a{padding:0 20px 20px;color:#45454c}
+    .faq .a p+p{margin-top:6px}
+    .vbtn{display:none;margin-top:12px;align-items:center;gap:8px;background:#ff0033;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+    .has-video .vbtn{display:inline-flex}
+    .vbadge{display:none;margin-left:6px;font-size:.72rem;font-weight:700;color:#ff0033;border:1px solid #ff0033;border-radius:6px;padding:1px 6px;vertical-align:2px}
+    .has-video .vbadge{display:inline-block}
 
-        .faq-item { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #f5f5f5; }
-        .faq-q { font-weight: 700; color: var(--accent-color); margin-bottom: 8px; display: block; font-size: 1rem; }
-        .faq-a { font-size: 0.9rem; color: #666; line-height: 1.7; }
+    /* 영상 창 */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+    .modal.show{display:flex}
+    .modal .box{position:relative;width:min(360px,100%);aspect-ratio:9/16;max-height:85vh}
+    .modal iframe{width:100%;height:100%;border:0;border-radius:16px;background:#000}
+    .modal .x{position:absolute;top:-48px;right:0;background:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer}
 
-        /* 4. 하단 내비게이션 */
-        .page-footer { max-width: 800px; margin: 10px auto 60px; display: flex; justify-content: space-between; padding: 0 15px; gap: 15px; }
-        .btn-page {
-            flex: 1;
-            background: white; border: 1.5px solid var(--main-color); padding: 16px; border-radius: 15px;
-            cursor: pointer; font-weight: bold; color: var(--main-color); transition: 0.2s;
-            font-size: 1rem;
-        }
-        .btn-page:hover { background: var(--sub-color); }
-        .btn-page.next { background: var(--main-color); color: white; border: none; }
-        .btn-page.next:hover { background: var(--accent-color); }
+    /* 하단 */
+    .contact{background:var(--ink);color:#fff;border-radius:var(--radius);padding:28px 22px;margin:30px 0 20px}
+    .contact h2{color:#fff;font-size:1.35rem;margin-bottom:6px}
+    .contact p{opacity:.8;font-size:.95rem;margin-bottom:18px}
+    .contact .cta{max-width:none}
+    .contact .btn-line{border-color:rgba(255,255,255,.4)}
+    footer{text-align:center;font-size:.85rem;color:var(--muted);padding:10px 0 110px}
+    footer a{text-decoration:none;font-weight:700}
 
-        /* 모바일 최적화 세부 조정 */
-        @media (max-width: 600px) {
-            .main-header { padding: 50px 20px; }
-            .clinic-name { font-size: 1.1rem; }
-            .main-title { font-size: 2rem; margin-bottom: 30px; }
-            .spec-box { grid-template-columns: 1fr; }
-            
-            /* 모바일에서 탭 메뉴 여백 축소 */
-            .tab-item { padding: 15px 12px; } 
-            .tab-item span { font-size: 0.8rem; }
-            
-            .info-card { padding: 20px; }
-        }
-    </style>
+    /* 휴대폰 아래 고정 버튼 */
+    .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:.78rem;font-weight:700;color:var(--ink);padding:6px 0;border-radius:12px}
+    .dock a.main{background:var(--pink);color:#fff}
+    .dock svg{width:22px;height:22px}
+    @media(min-width:760px){
+      .dock{display:none} footer{padding-bottom:40px}
+      .hero{padding:70px 0 80px} .hero h1{font-size:2.9rem}
+      .cta{grid-template-columns:1fr 1fr;max-width:560px}
+      .contact .cta{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media(max-width:380px){.howto{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+  </style>
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="clinic-name">동탄 해나무한의원</div>
-        <h1 class="main-title">간편하게 성공하는<br><span> 꽃길 다이어트</span></h1>
-        <div class="btn-group">
-            <a href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&lang=ko&theme=place" class="btn-link" target="_blank">
-                <i class="fa-solid fa-calendar-check" style="color:#03c75a"></i> 네이버 상담 예약하기
-            </a>
-            <a href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/edit" class="btn-link survey" target="_blank">
-                <i class="fa-solid fa-file-signature"></i> 비대면 재처방 문진표 작성
-            </a>
-        </div>
-    </header>
-
-    <nav class="tab-nav">
-        <div class="tab-item active" onclick="openTab(0)">
-            <i class="fa-solid fa-star"></i>
-            <span>프로그램 소개</span>
-        </div>
-        <div class="tab-item" onclick="openTab(1)">
-            <i class="fa-solid fa-pills"></i>
-            <span>복용 방법</span>
-        </div>
-        <div class="tab-item" onclick="openTab(2)">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span>주의 사항</span>
-        </div>
-        <div class="tab-item" onclick="openTab(3)">
-            <i class="fa-solid fa-circle-question"></i>
-            <span>자주 묻는 질문</span>
-        </div>
-    </nav>
-
-    <div class="content-container">
-        <section id="tab0" class="tab-content active">
-            <h2 style="margin-bottom:20px;">왜 '꽃길환' 인가요?</h2>
-            <div class="info-card">
-                <h3>첨가물 없는 100% 생약성분</h3>
-                <p>나복자, 단삼, 맥문동, 마황, 의이인 등 <strong>엄선된 100% 생약</strong>으로만 만들어 안심하고 복용할 수 있습니다.</p>
-                <p>해나무한의원에서 처방부터 조제, 포장까지 모든 과정을 원장이 직접 관리하여 부작용과 내성 걱정을 줄였습니다.</p>
-            </div>
-            <div class="spec-box">
-                <div class="spec-item">
-                    <span>가장 편안한 목넘김</span>
-                    <strong>3 mm</strong>
-                    <span>초소형 사이즈</span>
-                </div>
-                <div class="spec-item">
-                    <span>언제 어디서나 간편하게</span>
-                    <strong>3 g</strong>
-                    <span>소형 스틱 파우치</span>
-                </div>
-            </div>
-            <div class="info-card">
-                <h3>식단/운동 스트레스 없는 감량</h3>
-                <p>가혹한 식단 조절이나 무리한 운동 없이도 체계적인 효과를 경험할 수 있습니다.</p>
-                <ul style="margin-left: 20px; margin-top: 10px; font-size: 0.95rem;">
-                    <li><strong>식욕 억제:</strong> 자연스러운 공복감 해소</li>
-                    <li><strong>지방 분해:</strong> 체지방 위주의 연소 유도</li>
-                    <li><strong>순환 개선:</strong> 신진대사를 원활하게 촉진</li>
-                    <li><strong>노폐물 배출:</strong> 몸속 독소와 부기 완화</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="tab1" class="tab-content">
-            <h2 style="margin-bottom:20px;">꽃길을 걷는 가장 쉬운 약속</h2>
-            <div class="info-card" style="text-align: center; border-left: none; border-bottom: 5px solid var(--main-color);">
-                <p style="font-size: 1.2rem; margin-bottom: 10px;">하루 <strong>3번</strong>, 식사 <strong>1시간 전</strong></p>
-                <p><strong>물 500ml와 함께</strong> 복용하는 것이 가장 효과적입니다.</p>
-                <p style="margin-top: 5px; color: #666;">* 아침에는 <strong>기상 직후 1포</strong> 복용을 권장합니다.</p>
-            </div>
-            <div class="info-card">
-                <h3>복용 및 식습관 가이드</h3>
-                <p>1. <strong>식단 변경은 불필요</strong>합니다. 평소 드시던 식단을 유지하되 <strong>양만 절반으로</strong> 줄여주세요.</p>
-                <p>2. <strong>과일과 건강기능식품</strong>은 꽃길환의 효과에 집중하기 위해 다이어트 기간에만 섭취를 잠시 멈춰주세요.</p>
-                <p>3. <strong>충분한 수분 섭취(하루 2L 이상)</strong>는 대사량을 높이고 초기 반응을 완화하는 데 필수적입니다.</p>
-                <p>4. 처방받아 복용 중인 만성질환 약(혈압, 당뇨 등)은 중단 없이 드셔도 괜찮습니다.</p>
-            </div>
-        </section>
-
-        <section id="tab2" class="tab-content">
-            <h2 style="margin-bottom:20px;">몸의 변화에 놀라지 마세요!</h2>
-            <div class="info-card">
-                <h3>정상적인 대사 증폭 반응</h3>
-                <p>복용 초기에 나타날 수 있는 <strong>어지럼증, 입마름, 변비, 불면, 두근거림</strong> 등은 체지방이 분해되며 발생하는 '케톤' 현상입니다.</p>
-                <p>이는 몸이 열심히 운동하고 있다는 <strong>정상적인 신호</strong>이므로 안심하셔도 됩니다.</p>
-                <p style="margin-top: 10px; font-weight: 500;">💡 <strong>증상 완화법:</strong> 물을 충분히 마셔주시고, 증상이 심할 경우 <strong>반 포씩 복용</strong>하며 천천히 적응해 주세요.</p>
-            </div>
-            <div class="info-card" style="border-left-color: #ffb3c1;">
-                <h3>수면 및 음주 관련</h3>
-                <p>저녁 약 복용 후 잠이 잘 오지 않는다면, 복용 시간을 <strong>오후 4~5시경</strong>으로 앞당겨주세요.</p>
-                <p>피치 못할 술자리가 있다면 <strong>안주 섭취량을 평소의 절반</strong>으로 조절해 주시는 것이 좋습니다.</p>
-            </div>
-        </section>
-
-        <section id="tab3" class="tab-content">
-            <h2 style="margin-bottom:20px;">자주 묻는 질문</h2>
-            <div class="faq-item">
-                <span class="faq-q">Q. 다이어트 기간은 어느 정도가 적당할까요?</span>
-                <span class="faq-a">보통 <strong>2개월 단위</strong>로 목표를 설정하며, 몸에 무리가 가지 않는 선에서 <strong>최대 6개월까지</strong> 진행하는 것을 권장합니다.</span>
-            </div>
-            <div class="faq-item">
-                <span class="faq-q">Q. 요요 현상이 걱정됩니다.</span>
-                <span class="faq-a">감량 성공 후 체중 유지가 힘드시거나 요요가 걱정되는 분들을 위해 <strong>'요요방지환'</strong> 프로그램을 운영하고 있습니다. 종료 후 원장님과 상담해 주세요.</span>
-            </div>
-            <div class="faq-item">
-                <span class="faq-q">Q. 비대면으로 재처방이 가능한가요?</span>
-                <span class="faq-a">네, 가능합니다. 홈페이지 상단의 <strong>'비대면 재처방 문진표'</strong>를 작성해 주시면 확인 후 안전하게 처방을 도와드립니다.</span>
-            </div>
-        </section>
+  <header class="hero">
+    <div class="wrap">
+      <span class="brand"><img src="../logo2.png" alt="">동탄 해나무한의원</span>
+      <h1><em>처방받으신 분을 위한 안내</em>간편하게 걷는<br>꽃길 다이어트</h1>
+      <p class="lead">복용 방법부터 몸의 변화, 자주 묻는 질문까지<br>한 페이지에 모았어요.</p>
+      <div class="cta">
+        <a class="btn btn-white" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#03c75a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>
+          네이버로 상담 예약
+        </a>
+        <a class="btn btn-line" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          비대면 재처방 문진표
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div class="page-footer">
-        <button class="btn-page" onclick="prevTab()">← 이전 안내</button>
-        <button class="btn-page next" onclick="nextTab()">다음 안내 →</button>
+  <nav class="chips" aria-label="바로가기">
+    <div class="wrap">
+      <a class="chip on" href="#about">꽃길환 소개</a>
+      <a class="chip" href="#howto">복용 방법</a>
+      <a class="chip" href="#changes">몸의 변화</a>
+      <a class="chip" href="#faq">자주 묻는 질문</a>
+      <a class="chip" href="#contact">문의·재처방</a>
     </div>
+  </nav>
 
-    <script>
-        let currentTab = 0;
-        const tabs = document.querySelectorAll('.tab-item');
-        const contents = document.querySelectorAll('.tab-content');
+  <main class="wrap">
 
-        function openTab(index) {
-            tabs.forEach(tab => tab.classList.remove('active'));
-            contents.forEach(content => content.classList.remove('active'));
-            tabs[index].classList.add('active');
-            contents[index].classList.add('active');
-            currentTab = index;
-            
-            const scrollTarget = window.innerWidth < 600 ? 180 : 220;
-            window.scrollTo({ top: scrollTarget, behavior: 'smooth' });
-        }
+    <section id="about">
+      <div class="eyebrow">ABOUT</div>
+      <h2>왜 ‘꽃길환’인가요?</h2>
+      <div class="stats">
+        <div class="stat"><b>3mm</b><span>목넘김 편한<br>초소형 환</span></div>
+        <div class="stat"><b>3g</b><span>들고 다니기 좋은<br>스틱 포장</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot">🌿</span>첨가물 없는 생약 성분</h3>
+        <p>나복자, 단삼, 맥문동, 마황, 의이인 등 생약으로만 만들었습니다.</p>
+        <p>처방부터 조제, 포장까지 해나무한의원 원장이 직접 관리합니다.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot">🍽️</span>식단·운동 스트레스를 줄인 관리</h3>
+        <p>가혹한 식단이나 무리한 운동보다, 평소 생활 안에서 꾸준히 이어가는 것을 목표로 합니다.</p>
+        <div class="tags">
+          <span class="tag">식욕 조절</span><span class="tag">체지방 관리</span><span class="tag">순환 개선</span><span class="tag">부기 완화</span>
+        </div>
+      </div>
+    </section>
 
-        function nextTab() {
-            if (currentTab < tabs.length - 1) openTab(currentTab + 1);
-            else openTab(0);
-        }
+    <section id="howto">
+      <div class="eyebrow">HOW TO</div>
+      <h2>이렇게 드세요</h2>
+      <div class="howto">
+        <div class="step"><div class="ico">🕐</div><b>하루 3번</b><span>1포씩</span></div>
+        <div class="step"><div class="ico">⏳</div><b>식전 1시간</b><span>공복에 드세요</span></div>
+        <div class="step"><div class="ico">💧</div><b>물 500ml</b><span>함께 드세요</span></div>
+      </div>
+      <div class="note">☀️ 아침에는 <b>일어나자마자 1포</b> 드시는 것을 권해 드려요.</div>
+      <div class="card">
+        <h3><span class="dot">📋</span>복용 기간 생활 가이드</h3>
+        <ol class="rules">
+          <li><b>식단은 바꾸지 않아도 됩니다.</b> 평소 드시던 대로 드시되 <b>양만 절반</b>으로 줄여 주세요.</li>
+          <li><b>과일과 건강기능식품</b>은 복용 기간에만 잠시 쉬어 주세요.</li>
+          <li><b>물은 하루 2L 이상</b> 드세요. 초기 반응을 줄이는 데 꼭 필요합니다.</li>
+          <li>혈압·당뇨 등 <b>원래 드시던 약은 그대로</b> 드셔도 됩니다.</li>
+        </ol>
+      </div>
+    </section>
 
-        function prevTab() {
-            if (currentTab > 0) openTab(currentTab - 1);
-            else openTab(tabs.length - 1);
-        }
-    </script>
+    <section id="changes">
+      <div class="eyebrow">CHANGES</div>
+      <h2>처음 며칠, 이런 변화가<br>있을 수 있어요</h2>
+      <div class="card">
+        <div class="symptoms"><span>어지럼증</span><span>입마름</span><span>변비</span><span>불면</span><span>두근거림</span></div>
+        <p>복용 초기에 몸이 적응하면서 나타날 수 있는 반응입니다. 대부분 시간이 지나면서 줄어듭니다.</p>
+        <p class="tip"><b>이럴 땐 이렇게</b><br>물을 충분히 드시고, 힘드시면 <b>반 포씩</b> 드시면서 천천히 적응해 주세요.</p>
+      </div>
+      <div class="warn">⚠️ 증상이 심하거나 며칠이 지나도 나아지지 않으면 <b>복용을 멈추고 한의원으로 연락</b>해 주세요. <a href="tel:031-8003-3653" style="white-space:nowrap"><b>031-8003-3653</b></a></div>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+
+      <!--
+        ▶ 유튜브 쇼츠 넣는 방법
+        쇼츠 주소가 https://youtube.com/shorts/AbCdEf12345 라면
+        아래 질문의 data-shorts="" 따옴표 안에 AbCdEf12345 만 넣으면 됩니다.
+        넣은 질문에만 '영상으로 보기' 버튼이 생깁니다.
+      -->
+
+      <details class="faq" data-shorts="">
+        <summary>다이어트 기간은 얼마나 하나요?<span class="vbadge">영상</span></summary>
+        <div class="a"><p>보통 <b>2개월 단위</b>로 목표를 정하고, 몸에 무리가 가지 않는 선에서 <b>최대 6개월까지</b> 진행하는 것을 권해 드립니다.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>저녁 약을 먹으면 잠이 잘 안 와요<span class="vbadge">영상</span></summary>
+        <div class="a"><p>저녁 복용 시간을 <b>오후 4~5시쯤</b>으로 앞당겨 보세요.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>어지럽거나 입이 마르는데 괜찮은가요?<span class="vbadge">영상</span></summary>
+        <div class="a"><p>복용 초기에 생길 수 있는 반응입니다. 물을 충분히 드시고 <b>반 포씩</b> 드시면서 적응해 주세요.</p><p>심하거나 계속되면 복용을 멈추고 한의원으로 연락 주세요.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>술자리가 있으면 어떻게 하나요?<span class="vbadge">영상</span></summary>
+        <div class="a"><p>피치 못할 술자리라면 <b>안주 양을 평소의 절반</b>으로 줄여 주세요.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>원래 먹던 약이나 영양제는요?<span class="vbadge">영상</span></summary>
+        <div class="a"><p>혈압·당뇨 등 처방받아 드시던 약은 <b>그대로 드셔도 됩니다.</b></p><p>과일과 건강기능식품은 복용 기간에만 잠시 쉬어 주세요.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>요요가 걱정돼요<span class="vbadge">영상</span></summary>
+        <div class="a"><p>감량 후 유지가 걱정되는 분들을 위해 <b>‘요요방지환’</b> 프로그램을 운영하고 있습니다. 복용이 끝날 때쯤 원장님과 상담해 주세요.</p></div>
+      </details>
+
+      <details class="faq" data-shorts="">
+        <summary>비대면으로 재처방 받을 수 있나요?<span class="vbadge">영상</span></summary>
+        <div class="a"><p>네, 가능합니다. <a href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener"><b>비대면 재처방 문진표</b></a>를 작성해 주시면 확인 후 처방을 도와드립니다.</p></div>
+      </details>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>궁금한 점이 남았나요?</h2>
+        <p>복용 중 불편하거나 궁금한 점은 편하게 연락 주세요.</p>
+        <div class="cta">
+          <a class="btn btn-white" href="tel:031-8003-3653">📞 전화 상담</a>
+          <a class="btn btn-line" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener">📝 재처방 문진표</a>
+          <a class="btn btn-line" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener">📅 네이버 예약</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">동탄 해나무한의원 홈페이지</a><br>
+    경기 화성시 동탄구 동탄솔빛로 47, 능동프라자 2층 203호
+  </footer>
+
+  <nav class="dock" aria-label="빠른 연락">
+    <a href="tel:031-8003-3653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
+    <a class="main" href="https://docs.google.com/forms/d/1GNgOTEH9BDtutINWBObkGLbwdyEU9LKj_1FX9ArZw0A/viewform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>재처방 문진표</a>
+    <a href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>상담 예약</a>
+  </nav>
+
+  <div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-label="영상 보기">
+    <div class="box">
+      <button class="x" type="button" aria-label="닫기">✕</button>
+      <iframe id="vframe" title="안내 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    // 쇼츠 ID가 들어간 질문에만 '영상으로 보기' 버튼 만들기
+    var modal = document.getElementById('vmodal'), frame = document.getElementById('vframe');
+    document.querySelectorAll('.faq').forEach(function (f) {
+      var id = (f.dataset.shorts || '').trim();
+      if (!id) return;
+      id = id.replace(/^.*(shorts\/|v=|youtu\.be\/)/, '').replace(/[?&#].*$/, '');
+      f.classList.add('has-video');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'vbtn'; b.textContent = '▶ 1분 영상으로 보기';
+      b.onclick = function () {
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+        modal.classList.add('show');
+      };
+      f.querySelector('.a').appendChild(b);
+    });
+    function closeModal() { modal.classList.remove('show'); frame.src = ''; }
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('x')) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+    // 스크롤 위치에 맞춰 바로가기 메뉴 표시
+    var chips = document.querySelectorAll('.chip');
+    var secs = Array.prototype.map.call(chips, function (c) { return document.querySelector(c.getAttribute('href')); });
+    function onScroll() {
+      var y = window.scrollY + 120, cur = 0;
+      secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = secs.length - 1;
+      chips.forEach(function (c, i) {
+        var on = i === cur;
+        if (on && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest' });
+        c.classList.toggle('on', on);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
 </body>
 </html>
