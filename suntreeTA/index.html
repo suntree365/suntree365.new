@@ -1,272 +1,340 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>동탄 해나무한의원 | 교통사고 집중 치료</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --main-color: #386641; /* 해나무에 어울리는 딥 그린 */
-            --light-bg: #f5f7f5;
-            --white: #ffffff;
-            --text-dark: #333;
-            --point-color: #e67e22; /* 강조용 오렌지 */
-            --highlight-color: #ffda79; /* 타이틀 강조용 옐로우 */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>교통사고 치료 안내 | 동탄 해나무한의원</title>
+  <meta name="description" content="교통사고 후 처음 8주 치료 안내. 진단서 제출 시기, 자동차보험 진료비, 통원 치료, 진료시간과 오시는 길.">
+  <meta name="theme-color" content="#173a2c">
+  <link rel="icon" href="../logo2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#173a2c; --forest-2:#24513e; --gold:#b8915a; --gold-soft:#f6efe4; --gold-line:#e8dcc7;
+      --ink:#22262a; --muted:#666b70; --bg:#f8f6f1; --card:#fff; --line:#ece7dd;
+      --radius:20px; --shadow:0 10px 30px rgba(23,58,44,.07);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;scroll-padding-top:70px}
+    body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;word-break:keep-all}
+    a{color:inherit}
+    b,strong{font-weight:700;color:var(--forest)}
+    .serif{font-family:'Noto Serif KR',serif}
+    .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--light-bg); color: var(--text-dark); }
+    /* 첫 화면 */
+    .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#2f6a51 0%,var(--forest) 55%,#10291f 100%);color:#fff;padding:46px 0 60px}
+    .hero::after{content:"";position:absolute;right:-120px;bottom:-140px;width:360px;height:360px;border:1px solid rgba(184,145,90,.35);border-radius:50%}
+    .hero::before{content:"";position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border:1px solid rgba(184,145,90,.25);border-radius:50%}
+    .hero .wrap{position:relative;z-index:1}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:#e9dcc4;border:1px solid rgba(184,145,90,.5);padding:6px 14px;border-radius:99px}
+    .brand img{width:20px;height:20px;border-radius:50%;background:#fff}
+    .hero .kicker{margin-top:26px;font-size:.95rem;color:var(--gold);font-weight:700;letter-spacing:.5px}
+    .hero h1{font-family:'Noto Serif KR',serif;font-size:2.35rem;line-height:1.35;font-weight:700;margin:8px 0 16px;letter-spacing:-.5px}
+    .hero h1 span{color:#e2c48f}
+    .hero p.lead{font-size:1.03rem;color:rgba(255,255,255,.86);margin-bottom:28px}
+    .cta{display:grid;gap:10px;max-width:420px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:14px;font-weight:700;font-size:1.02rem;text-decoration:none;transition:transform .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-gold{background:linear-gradient(135deg,#d2b07a,#b8915a);color:#1b2b22;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+    .btn-line{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.45)}
+    .btn svg{width:22px;height:22px;flex:none}
 
-        /* 1. 대문 (헤더) */
-        .main-header {
-            background: linear-gradient(135deg, #386641 0%, #6a994e 100%);
-            width: 100%;
-            padding: 60px 20px;
-            text-align: center;
-            color: white;
-        }
-        
-        /* 대문 텍스트 세부 조정 */
-        .clinic-name {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 25px; 
-        }
-        
-        .main-title {
-            font-size: 3rem; 
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 35px; 
-            word-break: keep-all;
-        }
+    /* 바로가기 메뉴 */
+    .chips{position:sticky;top:0;z-index:50;background:rgba(248,246,241,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+    .chips .wrap::-webkit-scrollbar{display:none}
+    .chip{flex:none;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--gold-line);font-size:.92rem;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+    .chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
 
-        .main-title .highlight {
-            color: var(--highlight-color); 
-        }
+    section{padding:46px 0 6px}
+    .eyebrow{font-size:.8rem;font-weight:700;color:var(--gold);letter-spacing:2px}
+    h2{font-family:'Noto Serif KR',serif;font-size:1.6rem;line-height:1.45;font-weight:700;margin:6px 0 20px;color:var(--forest)}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-bottom:14px}
+    .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+    .card p{color:#43484d}
+    .card p+p{margin-top:8px}
+    .num{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#e2c48f;display:inline-grid;place-items:center;font-size:.9rem;font-weight:700;flex:none}
 
-        .reservation-notice {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            margin-bottom: 35px; 
-        }
+    /* 핵심 메시지 */
+    .key{background:var(--forest);color:#fff;border-radius:var(--radius);padding:28px 24px;margin-bottom:14px;position:relative;overflow:hidden}
+    .key::after{content:"8";position:absolute;right:14px;bottom:-40px;font-family:'Noto Serif KR',serif;font-size:11rem;line-height:1;color:rgba(184,145,90,.16);font-weight:700}
+    .key .big{font-family:'Noto Serif KR',serif;font-size:1.45rem;line-height:1.5;font-weight:700;position:relative;z-index:1}
+    .key .big span{color:#e2c48f}
+    .key p{position:relative;z-index:1;color:rgba(255,255,255,.85);margin-top:10px}
+    .key b{color:#e2c48f}
 
-        /* 대문 내 네이버 예약 버튼 */
-        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .btn-naver {
-            background-color: white; color: var(--text-dark); padding: 15px 40px;
-            border-radius: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px;
-            text-decoration: none; width: fit-content; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: 0.2s; font-size: 1.1rem;
-        }
-        .btn-naver:hover { transform: translateY(-2px); }
-        .btn-naver i { color: #03c75a; font-size: 1.3rem; }
+    /* 8주 흐름 */
+    .timeline{list-style:none;position:relative;margin:4px 0 0;padding-left:4px}
+    .timeline li{position:relative;padding:0 0 22px 40px}
+    .timeline li:last-child{padding-bottom:0}
+    .timeline li::before{content:"";position:absolute;left:11px;top:28px;bottom:0;width:2px;background:var(--gold-line)}
+    .timeline li:last-child::before{display:none}
+    .timeline .mark{position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center}
+    .timeline .mark::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+    .timeline li.hl .mark{background:var(--forest);border-color:var(--forest)}
+    .timeline li.hl .mark::after{background:#e2c48f}
+    .timeline .when{font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.5px}
+    .timeline .what{font-weight:700;font-size:1.08rem;color:var(--ink);margin:2px 0 4px}
+    .timeline p{color:#4d5257;font-size:.98rem}
 
-        /* 2. 세부페이지 제목 (탭 내비게이션) */
-        .tab-nav {
-            display: flex; justify-content: center; background: white;
-            border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 10;
-        }
-        .tab-item {
-            flex: 1; max-width: 200px;
-            padding: 18px 10px; cursor: pointer; font-weight: 500; color: #666;
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
-            transition: 0.3s; border-bottom: 3px solid transparent; text-align: center;
-        }
-        .tab-item i { font-size: 1.3rem; }
-        .tab-item.active { color: var(--main-color); border-bottom: 3px solid var(--main-color); font-weight: 700; }
+    .note{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:16px;padding:16px 18px;font-size:.96rem;color:#5b4a2e;margin-bottom:14px}
+    .note b{color:#5b4a2e}
 
-        /* 3. 화면 전환 방식 (콘텐츠 섹션) */
-        .content-container { max-width: 800px; margin: 30px auto; padding: 0 20px; min-height: 420px; }
-        .tab-content { display: none; background: var(--white); padding: 35px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.04); }
-        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+    /* 보험 안내 */
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .fact{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 14px;text-align:center}
+    .fact b{display:block;font-family:'Noto Serif KR',serif;font-size:1.9rem;font-weight:700;color:var(--forest);line-height:1.25}
+    .fact span{font-size:.9rem;color:var(--muted)}
+    ul.checks{list-style:none}
+    ul.checks li{position:relative;padding:12px 0 12px 32px;border-top:1px solid #f1ede5}
+    ul.checks li:first-child{border-top:0;padding-top:2px}
+    ul.checks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+    ul.checks li:first-child::before{top:9px}
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* 치료 */
+    .treat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .treat .card{margin:0;padding:22px 18px}
+    .treat .card h3{font-size:1.05rem}
+    .treat .card p{font-size:.95rem}
 
-        /* 내부 디자인 요소 */
-        .info-card { background: #f4f8f4; border-radius: 15px; padding: 25px; margin-bottom: 20px; border-left: 5px solid var(--main-color); line-height: 1.6; }
-        .info-card h3 { margin-bottom: 12px; color: var(--main-color); display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
-        .treatment-box { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .treatment-box div { background: #f0f0f0; padding: 18px; border-radius: 12px; text-align: center; font-weight: 500; }
+    /* 자주 묻는 질문 */
+    .faq{background:#fff;border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+    .faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:700;position:relative;font-size:1.02rem}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::before{content:"Q";font-family:'Noto Serif KR',serif;color:var(--gold);font-weight:700;margin-right:10px}
+    .faq summary::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;border-right:2.5px solid #bbb;border-bottom:2.5px solid #bbb;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+    .faq[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+    .faq .a{padding:0 20px 20px;color:#43484d}
+    .faq .a p+p{margin-top:6px}
 
-        /* 테이블 */
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px #eee; }
-        th, td { border: 1px solid #eee; padding: 14px; text-align: center; }
-        th { background: #f8f9fa; color: #555; font-weight: 700; }
+    /* 진료시간 */
+    .hours{width:100%;border-collapse:collapse}
+    .hours th,.hours td{padding:13px 0;border-bottom:1px solid #f1ede5;text-align:left;font-size:1rem}
+    .hours th{font-weight:500;color:var(--muted);width:46%}
+    .hours td{font-weight:700;text-align:right}
+    .hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+    .small{font-size:.9rem;color:var(--muted);margin-top:12px}
+    .addr p{margin-bottom:4px}
 
-        /* 진료시간 전용 레이아웃 */
-        .time-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #ddd; }
-        .time-row:last-child { border-bottom: none; }
-        .time-label { font-weight: 700; color: #444; }
+    /* 하단 */
+    .contact{background:var(--forest);color:#fff;border-radius:var(--radius);padding:30px 22px;margin:34px 0 20px}
+    .contact h2{color:#fff;font-size:1.4rem;margin-bottom:6px}
+    .contact p{color:rgba(255,255,255,.82);font-size:.97rem;margin-bottom:18px}
+    .contact .cta{max-width:none}
+    footer{text-align:center;font-size:.85rem;color:var(--muted);padding:10px 0 110px}
+    footer a{text-decoration:none;font-weight:700}
 
-        /* 4. 하단 내비게이션 버튼 (다이어트 페이지 스타일 적용) */
-        .page-footer { max-width: 800px; margin: 20px auto 60px; display: flex; justify-content: space-between; padding: 0 15px; gap: 15px; }
-        .btn-page {
-            flex: 1;
-            background: white; border: 1.5px solid var(--main-color); padding: 16px; border-radius: 15px;
-            cursor: pointer; font-weight: bold; color: var(--main-color); transition: 0.2s;
-            font-size: 1rem;
-        }
-        .btn-page:hover { background: var(--light-bg); }
-        .btn-page.next { background: var(--main-color); color: white; border: none; }
-        .btn-page.next:hover { opacity: 0.9; }
-
-        /* 모바일 최적화 */
-        @media (max-width: 600px) {
-            .tab-item { padding: 15px 5px; font-size: 0.85rem; }
-            .treatment-box { grid-template-columns: 1fr; }
-            .clinic-name { font-size: 1.3rem; margin-bottom: 15px; }
-            .main-title { font-size: 2.2rem; margin-bottom: 25px; }
-            .tab-content { padding: 25px 20px; }
-        }
-    </style>
+    /* 휴대폰 아래 고정 버튼 */
+    .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:.78rem;font-weight:700;color:var(--ink);padding:6px 0;border-radius:12px}
+    .dock a.main{background:var(--forest);color:#fff}
+    .dock svg{width:22px;height:22px}
+    @media(min-width:760px){
+      .dock{display:none} footer{padding-bottom:40px}
+      .hero{padding:76px 0 88px} .hero h1{font-size:3rem}
+      .cta{grid-template-columns:1fr 1fr;max-width:560px}
+      h2{font-size:1.85rem}
+    }
+    @media(max-width:400px){.treat{grid-template-columns:1fr}.hero h1{font-size:2.05rem}.fact b{font-size:1.6rem}}
+  </style>
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="clinic-name">동탄 해나무한의원</div>
-        <h1 class="main-title"><span class="highlight">교통사고 후유증</span><br>완벽 회복 프로그램</h1>
-        <p class="reservation-notice">해나무한의원은 예약 환자 우선으로 진료합니다!</p>
-        <div class="btn-group">
-            <a href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&lang=ko&theme=place" class="btn-naver" target="_blank">
-                <i class="fa-solid fa-check-to-slot"></i> 네이버 예약하기
-            </a>
-        </div>
-    </header>
-
-    <nav class="tab-nav">
-        <div class="tab-item active" onclick="openTab(0)">
-            <i class="fa-solid fa-clipboard-list"></i>
-            <span>치료의 중요성</span>
-        </div>
-        <div class="tab-item" onclick="openTab(1)">
-            <i class="fa-solid fa-briefcase-medical"></i>
-            <span>치료 방법</span>
-        </div>
-        <div class="tab-item" onclick="openTab(2)">
-            <i class="fa-solid fa-file-invoice-dollar"></i>
-            <span>진단 및 연장</span>
-        </div>
-        <div class="tab-item" onclick="openTab(3)">
-            <i class="fa-solid fa-clock"></i>
-            <span>진료시간/위치</span>
-        </div>
-    </nav>
-
-    <div class="content-container">
-        <section id="tab0" class="tab-content active">
-            <h2 style="margin-bottom:20px; color: var(--text-dark);">완전한 회복을 위한 치료 필요성</h2>
-            <div class="info-card">
-                <h3><i class="fa-solid fa-wave-square"></i> 통증은 파도처럼 반복됩니다</h3>
-                <p>교통사고 이후 발생하는 통증은 <strong>초기 3주 동안 좋아졌다 나빠졌다를 반복</strong>하는 특징이 있습니다. 당장 통증이 줄었다고 해서 치료를 멈추기 보다는 꾸준한 치료가 필요합니다.</p>
-            </div>
-            <div class="info-card">
-                <h3><i class="fa-solid fa-calendar-check"></i> 골든타임을 놓치지 마세요</h3>
-                <p>교통사고 후유증이 적으려면 <strong>초기 3주와 중기 3개월 동안의 집중 치료가 매우 중요</strong>합니다.<br>
-바쁘시더라도 꼭 시간을 내시어 꾸준히 내원해 주시기 바랍니다.</p>
-            </div>
-        </section>
-
-        <section id="tab1" class="tab-content">
-            <h2 style="margin-bottom:20px;">추나요법, 약침치료, 그리고 한약까지</h2>
-            <p style="margin-bottom: 20px; color: #555;">빠른 증상 회복이 되실 수 있도록 <strong>추나와 약침을 포함한</strong> 모든 치료를 통해 정성껏 치료해 드립니다.</p>
-            
-            <div class="info-card">
-                <h3>추나 요법</h3>
-                <p>사고 충격으로 틀어진 척추와 관절의 정렬을 바로잡아 통증의 근본 원인을 해결하고 운동 가동 범위를 회복시킵니다.</p>
-            </div>
-            <div class="info-card">
-                <h3>약침 치료</h3>
-                <p>손상된 관절과 인대의 염증을 가라앉히고 전반적으로 긴장된 근육을 이완시켜 통증을 완화시킵니다.</p>
-            </div>
-        </section>
-
-        <section id="tab2" class="tab-content">
-            <h2 style="margin-bottom:20px;">진료비 및 4주 이후 치료 안내</h2>
-            <div class="info-card">
-                <h3><i class="fa-solid fa-won-sign"></i> 자동차보험 전액 적용</h3>
-                <p>침, 뜸, 부항, 추나, 한약 등 <strong>모든 한방 치료는 본인부담금 없이(0원)</strong> 자동차보험으로 처리됩니다.</p>
-            </div>
-            <div class="info-card">
-                <h3><i class="fa-solid fa-file-medical"></i> 사고 4주 경과 시 진단서 발급</h3>
-                <p>관련 법의 변경으로 사고 4주 이후 계속 치료가 필요하신 경우 <strong>'연장 진단서'</strong>가 필요합니다. 해나무한의원에서는 환자분이 완쾌될 때까지 안심하고 치료받으실 수 있도록 진단서 발급 및 제출을 도와드립니다. 데스크에 문의 부탁드립니다.</p>
-            </div>
-        </section>
-
-        <section id="tab3" class="tab-content">
-            <h2 style="margin-bottom:20px;">진료 안내 및 오시는 길</h2>
-            
-            <div class="info-card">
-                <h3 style="margin-bottom: 15px;"><i class="fa-regular fa-clock"></i> 진료 시간</h3>
-                <div class="time-row">
-                    <span class="time-label">월 ~ 금 (평일)</span>
-                    <span>09:30 ~ 20:00</span>
-                </div>
-                <div class="time-row">
-                    <span class="time-label">토요일</span>
-                    <span>09:30 ~ 16:00</span>
-                </div>
-                <div class="time-row">
-                    <span class="time-label">일요일 / 공휴일</span>
-                    <span>09:30 ~ 15:00</span>
-                </div>
-                <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
-                    * 평일, 토요일 점심시간: 13:00 ~ 14:00<br>
-                    * 일/공휴일은 점심시간 없이 진료합니다.
-                </p>
-            </div>
-
-            <div class="info-card" style="border-left-color: #555;">
-                <h3 style="color: #444; margin-bottom: 10px;"><i class="fa-solid fa-location-dot"></i> 오시는 길 및 주차</h3>
-                <p><strong>주소:</strong> 경기도 화성시 동탄구 동탄솔빛로 47, 2층</p>
-                <p><strong>전화:</strong> 031-8003-3653</p>
-                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ccc;">
-                    <p><strong>🅿️ 주차 안내</strong></p>
-                    <p style="font-size: 0.95rem; margin-top: 5px;">1. 본 건물 지하 주차장 이용(치료시간만큼 무료)
-<br>2. 건물 뒷편 노상 공영 주차장 이용 가능(1시간 30분 무료)</p>
-                </div>
-            </div>
-        </section>
+  <header class="hero">
+    <div class="wrap">
+      <span class="brand"><img src="../logo2.png" alt="">동탄 해나무한의원</span>
+      <div class="kicker">교통사고 치료 안내</div>
+      <h1>후유증 없는 회복은<br><span>처음 8주</span>에 달려 있습니다</h1>
+      <p class="lead">통증이 줄었다고 멈추지 마세요.<br>8주 동안 꾸준히 치료받는 것이 가장 중요합니다.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>
+          네이버로 진료 예약
+        </a>
+        <a class="btn btn-line" href="tel:031-8003-3653">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화 문의 031-8003-3653
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div class="page-footer">
-        <button class="btn-page" onclick="prevTab()">← 이전 안내</button>
-        <button class="btn-page next" onclick="nextTab()">다음 안내 →</button>
+  <nav class="chips" aria-label="바로가기">
+    <div class="wrap">
+      <a class="chip on" href="#eight">왜 8주인가요</a>
+      <a class="chip" href="#paper">진단서·보험</a>
+      <a class="chip" href="#visit">통원 치료</a>
+      <a class="chip" href="#care">치료 방법</a>
+      <a class="chip" href="#faq">자주 묻는 질문</a>
+      <a class="chip" href="#info">진료시간·위치</a>
     </div>
+  </nav>
 
-    <script>
-        let currentTab = 0;
-        const tabs = document.querySelectorAll('.tab-item');
-        const contents = document.querySelectorAll('.tab-content');
+  <main class="wrap">
 
-        function openTab(index) {
-            tabs.forEach(tab => tab.classList.remove('active'));
-            contents.forEach(content => content.classList.remove('active'));
+    <section id="eight">
+      <div class="eyebrow">WHY 8 WEEKS</div>
+      <h2>사고 후 처음 8주가<br>가장 중요합니다</h2>
+      <div class="key">
+        <div class="big">후유증이 남지 않도록<br><span>8주 동안 꾸준히</span> 치료받으세요</div>
+        <p>교통사고 통증은 <b>좋아졌다 나빠졌다를 반복</b>합니다. 며칠 괜찮다고 치료를 멈추면 통증이 오래 남을 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">1</span>통증은 파도처럼 반복됩니다</h3>
+        <p>사고 직후에는 긴장 때문에 아픈 곳을 잘 모르다가, 며칠에서 몇 주 뒤에 목·허리·어깨 통증이나 두통이 뒤늦게 나타나기도 합니다.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>초기 치료가 회복을 좌우합니다</h3>
+        <p>근육과 인대가 다친 직후 꾸준히 치료받는 것이 통증이 굳어지지 않게 하는 가장 좋은 방법입니다. 바쁘시더라도 <b>정해진 날짜에 빠짐없이</b> 내원해 주세요.</p>
+      </div>
+    </section>
 
-            tabs[index].classList.add('active');
-            contents[index].classList.add('active');
-            currentTab = index;
+    <section id="paper">
+      <div class="eyebrow">DIAGNOSIS</div>
+      <h2>4주가 끝나기 전에<br>진단서를 꼭 내 주세요</h2>
+      <div class="card">
+        <ol class="timeline">
+          <li>
+            <span class="mark"></span>
+            <div class="when">사고 ~ 4주</div>
+            <div class="what">처음 보장되는 치료 기간</div>
+            <p>자동차보험으로 바로 치료를 시작합니다.</p>
+          </li>
+          <li class="hl">
+            <span class="mark"></span>
+            <div class="when">4주가 끝나기 전</div>
+            <div class="what">진단서를 보험사에 제출</div>
+            <p>한의원에서 진단서를 발급해 드립니다. <b>진단서 비용은 보험사가 부담</b>합니다.</p>
+          </li>
+          <li>
+            <span class="mark"></span>
+            <div class="when">~ 8주</div>
+            <div class="what">총 8주 정도 치료</div>
+            <p>진단서를 제때 내면 이어서 8주 정도까지 치료를 받으실 수 있습니다.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="note">⏰ <b>4주가 지나 버리면 치료가 끊길 수 있습니다.</b> 날짜를 꼭 기억하시고, 4주 전에 데스크에 말씀해 주세요.</div>
 
-            window.scrollTo({ top: 220, behavior: 'smooth' });
-        }
+      <div class="facts">
+        <div class="fact"><b>0원</b><span>본인부담금<br>(자동차보험 처리)</span></div>
+        <div class="fact"><b>보험사</b><span>진단서 비용<br>부담</span></div>
+      </div>
+      <div class="card">
+        <h3>자동차보험으로 처리되는 치료</h3>
+        <ul class="checks">
+          <li>침·뜸·부항·약침·추나 등 <b>한방 치료 전체</b></li>
+          <li>사고 후 회복을 돕는 <b>한약</b></li>
+          <li>계속 치료를 위한 <b>진단서 발급</b></li>
+        </ul>
+      </div>
+    </section>
 
-        function nextTab() {
-            if (currentTab < tabs.length - 1) {
-                openTab(currentTab + 1);
-            } else {
-                openTab(0); 
-            }
-        }
+    <section id="visit">
+      <div class="eyebrow">VISIT</div>
+      <h2>입원보다 통원 치료를<br>선택하는 분이 늘고 있습니다</h2>
+      <div class="card">
+        <p>최근 바뀐 교통사고 배상 제도에서는 예전처럼 마지막에 받는 <b>‘합의금’의 개념이 사라지고 있습니다.</b></p>
+        <p>그래서 요즘은 입원 대신 <b>자주 통원하며 치료받고, 통원에 드는 교통비를 보상받는 경우</b>가 늘고 있습니다.</p>
+        <p>일상생활을 이어 가면서도 꾸준히 치료받을 수 있어 많은 분들이 선택하십니다.</p>
+      </div>
+      <div class="note">💡 교통비 등 보상 금액과 기준은 보험사마다 다를 수 있으니 담당 보상직원에게 확인해 주세요.</div>
+    </section>
 
-        function prevTab() {
-            if (currentTab > 0) {
-                openTab(currentTab - 1);
-            } else {
-                openTab(tabs.length - 1); /* 이전 버튼 클릭 시 마지막 탭으로 자연스럽게 넘어가도록 추가 */
-            }
-        }
-    </script>
+    <section id="care">
+      <div class="eyebrow">TREATMENT</div>
+      <h2>한 번 오실 때<br>충분히 치료해 드립니다</h2>
+      <div class="treat">
+        <div class="card"><h3>추나 요법</h3><p>사고 충격으로 틀어진 척추와 관절의 균형을 바로잡아 움직임을 편하게 합니다.</p></div>
+        <div class="card"><h3>약침 치료</h3><p>다친 관절과 인대 주변의 염증을 가라앉히고 굳은 근육을 풀어 줍니다.</p></div>
+        <div class="card"><h3>침·뜸·부항</h3><p>뭉친 근육과 막힌 순환을 풀어 통증을 덜어 줍니다.</p></div>
+        <div class="card"><h3>한약</h3><p>놀란 몸과 어혈(멍든 피)을 풀고 회복을 돕습니다.</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>처음 올 때 무엇을 준비하나요?</summary>
+        <div class="a"><p>보험사에서 받은 <b>사고 접수번호</b>와 <b>신분증</b>만 가져오시면 됩니다. 접수번호를 모르시면 보험사 담당자 연락처라도 알려 주세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>통증이 거의 없어졌는데 계속 와야 하나요?</summary>
+        <div class="a"><p>교통사고 통증은 좋아졌다 나빠졌다를 반복합니다. <b>후유증이 남지 않도록 8주 동안 꾸준히</b> 치료받으시길 권해 드립니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>진단서는 언제, 어떻게 받나요?</summary>
+        <div class="a"><p><b>처음 4주가 끝나기 전</b>에 데스크에 말씀해 주시면 발급해 드립니다. 비용은 보험사가 부담하며, 보험사 제출도 도와드립니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>예약 없이 가도 되나요?</summary>
+        <div class="a"><p>예약 환자를 먼저 진료합니다. 기다리지 않으시도록 <b>네이버 예약</b>이나 전화로 미리 예약해 주세요.</p></div>
+      </details>
+    </section>
+
+    <section id="info">
+      <div class="eyebrow">INFORMATION</div>
+      <h2>진료시간 · 오시는 길</h2>
+      <div class="card">
+        <h3>진료시간</h3>
+        <table class="hours">
+          <tr><th>평일 (월~금)</th><td>09:30 ~ 20:00</td></tr>
+          <tr><th>토요일</th><td>09:30 ~ 16:00</td></tr>
+          <tr><th>일요일 · 공휴일</th><td>09:30 ~ 15:00</td></tr>
+        </table>
+        <p class="small">· 평일·토요일 점심시간 13:00 ~ 14:00<br>· 일요일·공휴일은 점심시간 없이 진료합니다.<br>· 대체공휴일은 평일처럼 저녁 8시까지 진료합니다.</p>
+      </div>
+      <div class="card addr">
+        <h3>오시는 길 · 주차</h3>
+        <p>경기 화성시 동탄구 동탄솔빛로 47,<br>능동프라자 2층 203호</p>
+        <p>전화 <a href="tel:031-8003-3653"><b>031-8003-3653</b></a></p>
+        <ul class="checks" style="margin-top:12px">
+          <li>건물 지하 주차장 (치료 시간만큼 무료)</li>
+          <li>건물 뒤편 노상 공영주차장 (1시간 30분 무료)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>8주, 끝까지 함께하겠습니다</h2>
+        <p>진단서, 보험 접수, 치료 일정까지 궁금한 점은 편하게 연락 주세요.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener">📅 네이버 진료 예약</a>
+          <a class="btn btn-line" href="tel:031-8003-3653">📞 전화 상담</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">동탄 해나무한의원 홈페이지</a><br>
+    경기 화성시 동탄구 동탄솔빛로 47, 능동프라자 2층 203호
+  </footer>
+
+  <nav class="dock" aria-label="빠른 연락">
+    <a href="tel:031-8003-3653"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
+    <a class="main" href="https://booking.naver.com/booking/13/bizes/280075/items/3228016?area=ple&amp;lang=ko&amp;theme=place" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>진료 예약</a>
+  </nav>
+
+  <script>
+    // 스크롤 위치에 맞춰 바로가기 메뉴 표시
+    var chips = document.querySelectorAll('.chip');
+    var secs = Array.prototype.map.call(chips, function (c) { return document.querySelector(c.getAttribute('href')); });
+    function onScroll() {
+      var y = window.scrollY + 120, cur = 0;
+      secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = secs.length - 1;
+      chips.forEach(function (c, i) {
+        var on = i === cur;
+        if (on && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest' });
+        c.classList.toggle('on', on);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
 </body>
 </html>
