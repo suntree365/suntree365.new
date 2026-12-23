@@ -305,13 +305,19 @@
     // 스크롤 위치에 맞춰 바로가기 메뉴 표시
     var chips = document.querySelectorAll('.chip');
     var secs = Array.prototype.map.call(chips, function (c) { return document.querySelector(c.getAttribute('href')); });
+    var chipWrap = document.querySelector('.chips .wrap');
+    // 메뉴 줄만 가로로 움직인다. scrollIntoView는 페이지 세로 스크롤까지 건드려 화면이 위로 되돌아간다.
+    function centerChip(c) {
+      var w = chipWrap.getBoundingClientRect(), r = c.getBoundingClientRect();
+      chipWrap.scrollTo({ left: chipWrap.scrollLeft + (r.left + r.width / 2) - (w.left + w.width / 2), behavior: 'smooth' });
+    }
     function onScroll() {
       var y = window.scrollY + 120, cur = 0;
       secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
       if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = secs.length - 1;
       chips.forEach(function (c, i) {
         var on = i === cur;
-        if (on && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest' });
+        if (on && !c.classList.contains('on')) centerChip(c);
         c.classList.toggle('on', on);
       });
     }
