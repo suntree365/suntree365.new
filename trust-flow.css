@@ -72,3 +72,16 @@ main#top .treatment-editorial-b .tf-three .treatment-feature-photo{aspect-ratio:
 }
 .hero h1 .tf-name{display:block;margin-bottom:.5em;font-size:.48em;font-weight:650;letter-spacing:-.02em;color:#405675}
 main#top .index{font-size:16px;font-weight:650;letter-spacing:0;color:#245BBF}
+.tf-herbs{margin-top:32px;min-width:0}
+.tf-check{list-style:none;margin:14px 0 0;padding:0}
+.tf-check li{position:relative;padding:8px 0 8px 30px;font-size:17px;line-height:1.65}
+.tf-check li::before{content:"✓";position:absolute;left:2px;font-weight:700;color:#2F6FE4}
+main#top .section .tf-note{margin:18px 0 0;font-size:15px;line-height:1.7;color:#405675}
+#herbal-care>.tf-photo img{height:auto;aspect-ratio:1/1;object-position:50% 45%}
+@media(max-width:1024px){.tf-check li{font-size:var(--mobile-detail)}main#top .section .tf-note{font-size:var(--mobile-note)}}
+@media(min-width:1025px){
+ #herbal-care{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;grid-template-rows:auto auto auto 1fr}
+ #herbal-care>*{grid-column:1}
+ #herbal-care>.tf-photo{grid-column:2;grid-row:1/5;margin:0}
+ #herbal-care>.tf-photo img{aspect-ratio:572/829}
+}
