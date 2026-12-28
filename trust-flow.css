@@ -1,0 +1,54 @@
+/* 첫 화면 흐름: 공감 → 진찰 → 치료 → 믿을 이유 → 첫 방문 (index.html 전용) */
+.tf-hero-facts{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tf-hero-facts li{background:#fff;border:1px solid #BBD8FF;border-radius:10px;padding:14px 16px;min-width:0}
+.tf-hero-facts strong{display:block;font-size:19px;line-height:1.4;color:#245BBF;letter-spacing:-.03em}
+.tf-hero-facts span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:#405675}
+.tf-hero-time{margin:16px 0 0;font-size:15px;line-height:1.65;color:#405675}
+.tf-intro{max-width:760px;margin:18px 0 0;font-size:17px;line-height:1.8;color:#405675}
+.tf-grid{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tf-card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:24px 20px;background:#fff;border:1px solid #DCE8F8;border-radius:12px;color:#183153}
+.tf-card:hover{background:#EAF3FF;border-color:#A8C8FF}
+.tf-card strong{font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-card span{margin-top:8px;font-size:16px;line-height:1.7;color:#405675}
+.tf-card em{margin-top:auto;padding-top:16px;font-style:normal;font-size:15px;font-weight:650;color:#245BBF}
+.tf-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.tf-steps li{min-width:0;border-top:2px solid #2F6FE4;padding-top:18px}
+.tf-steps b{font-size:15px;color:#245BBF}
+.tf-steps strong{display:block;margin-top:6px;font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-steps span{display:block;margin-top:8px;font-size:16px;line-height:1.75;color:#405675}
+.tf-more{margin:30px 0 0;padding:0;border-top:1px solid #DCE8F8}
+.tf-more>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid #DCE8F8}
+.tf-more dt{font-size:18px;font-weight:650}
+.tf-more dd{margin:0;font-size:16px;line-height:1.75;color:#405675}
+.tf-reasons{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.tf-reasons li{padding:20px 0;border-top:1px solid #BBD8FF}
+.tf-reasons strong{display:block;font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-reasons span{display:block;margin-top:6px;font-size:16px;line-height:1.75;color:#405675}
+.tf-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:34px}
+#team .tf-career{margin-top:6px}
+#team .tf-career summary,.tf-papers>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:#245BBF;list-style:none}
+#team .tf-career summary::-webkit-details-marker,.tf-papers>summary::-webkit-details-marker{display:none}
+#team .tf-career summary::after,.tf-papers>summary::after{content:"+";margin-left:8px;font-size:1.2em;line-height:1}
+#team .tf-career[open] summary::after,.tf-papers[open]>summary::after{content:"−"}
+.tf-papers{margin-top:20px}
+.tf-papers>summary{border:1px solid #BBD8FF;border-radius:10px;background:#fff;padding:8px 20px;width:fit-content;max-width:100%;box-sizing:border-box}
+@media(max-width:1024px){
+ .tf-grid,.tf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tf-card strong,.tf-steps strong,.tf-reasons strong{font-size:21px}
+ .tf-card span,.tf-steps span,.tf-reasons span,.tf-more dd,.tf-more dt{font-size:var(--mobile-detail)}
+ .tf-card em,.tf-hero-time,.tf-hero-facts span{font-size:var(--mobile-note)}
+}
+@media(max-width:740px){
+ .tf-hero-facts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px;background:#fff;border:1px solid #BBD8FF;border-radius:10px;padding:4px 16px}
+ .tf-hero-facts li{border:0;border-radius:0;padding:12px 0;background:none}
+ .tf-hero-facts li+li{border-top:1px solid #DCE8F8}
+ .tf-grid,.tf-reasons{grid-template-columns:minmax(0,1fr)}
+ .tf-grid{gap:10px;margin-top:24px}
+ .tf-card{padding:18px}
+ .tf-card em{padding-top:10px}
+ .tf-steps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+ .tf-more>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .tf-reasons{margin-top:24px}
+ main#top #team .doctor-profile .portrait{height:250px}
+}
+.tf-links{display:flex;flex-wrap:wrap;gap:8px 22px}
