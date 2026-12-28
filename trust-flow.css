@@ -117,3 +117,10 @@ main#top .section .tf-note{margin:18px 0 0;font-size:15px;line-height:1.7;color:
  footer .footer-top,footer .footer-top a{font-size:17px}
 }
 #herbal-care>.tf-intro+.tf-intro{margin-top:12px}
+#team .tf-days{margin:10px 0 14px;padding:12px 14px;background:#F3F8FF;border-radius:8px;font-size:17px;line-height:1.6;color:#2F4562}
+#team .tf-days div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+#team .tf-days div+div{margin-top:4px}
+#team .tf-days dt{color:#405675}
+#team .tf-days dd{margin:0;font-weight:650;color:#183153}
+#team .tf-days b{font-weight:inherit}
+main#top #team .doctor-card-body .doctor-specialty{min-height:0}
