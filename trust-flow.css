@@ -80,8 +80,40 @@ main#top .section .tf-note{margin:18px 0 0;font-size:15px;line-height:1.7;color:
 #herbal-care>.tf-photo img{height:auto;aspect-ratio:1/1;object-position:50% 45%}
 @media(max-width:1024px){.tf-check li{font-size:var(--mobile-detail)}main#top .section .tf-note{font-size:var(--mobile-note)}}
 @media(min-width:1025px){
- #herbal-care{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;grid-template-rows:auto auto auto 1fr}
+ #herbal-care{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;grid-template-rows:auto auto auto auto 1fr}
  #herbal-care>*{grid-column:1}
- #herbal-care>.tf-photo{grid-column:2;grid-row:1/5;margin:0}
+ #herbal-care>.tf-photo{grid-column:2;grid-row:1/6;margin:0}
  #herbal-care>.tf-photo img{aspect-ratio:572/829}
 }
+
+/* 휴대폰 가독성: 작은 글자 17px 이상, 자간 여유, 본문 색 진하게 */
+@media(max-width:1024px){
+ :root{--mobile-note:17px;--tf-text:#2F4562}
+ html:not(.kakao-inapp) body{font-size:19px}
+ main#top .hero h1{font-size:min(34px,8.7vw);letter-spacing:-.02em;line-height:1.38}
+ .kakao-inapp main#top .hero h1{font-size:min(36px,8.9vw)}
+ main#top .hero h1 .tf-name{font-size:19px;letter-spacing:0}
+ main#top .section h2,main#top .accident-band h2,main#top .v4-quick h2{letter-spacing:-.02em;line-height:1.4}
+ main#top .accident-band h2{font-size:min(28px,6.8vw)}
+ main#top .section h2 em,main#top .accident-band h2 em{color:#245BBF}
+ main#top .section h3,main#top .tf-card strong,main#top .tf-steps strong,main#top .tf-reasons strong,main#top .tf-hero-facts strong{letter-spacing:-.01em}
+ main#top .hero .lead,main#top .section p,main#top .accident-band p,main#top details p,
+ main#top .tf-intro,main#top .tf-card span,main#top .tf-steps span,main#top .tf-reasons span,main#top .tf-more dd,
+ main#top .tf-hero-facts span,main#top .tf-hero-time,main#top .tf-note,
+ main#top #team .doctor-credentials li,main#top .v4-today-main p,main#top .other-list span{color:var(--tf-text)}
+ main#top .hero .hero-accident,main#top .hero .hero-explore{font-size:18px}
+ main#top .tf-hero-time{line-height:1.7}
+ main#top .tf-hero-time strong{font-size:18px}
+ main#top .index,main#top .v4-quick .index,main#top .tf-steps b,main#top .tf-hero-time,main#top .other-list span,
+ main#top .v4-status,main#top .v4-text-link,main#top .v4-today-links a,main#top .accident-steps small,main#top .accident-steps span,
+ main#top .accident-fact small,main#top .doctor-name-row small,main#top .doctor-name-row h3 span,
+ main#top .pain-bottom a,main#top .research-cover :is(span,.research-en),main#top .research-paper :is(summary,.research-authors,a),
+ main#top .visit .sub,main#top #clinic-map-status,main#top .parking-note small{font-size:var(--mobile-note)!important}
+ main#top .parking-note strong{font-size:19px;line-height:1.6}
+ main#top .buttons .primary,main#top .tf-cta .primary{font-size:19px}
+ main#top .primary,.mobile a:last-child{background:#245BBF}
+ main#top #research :is(.tf-papers>summary,.research-paper p,.research-note),main#top .calendar-changes>strong{font-size:var(--mobile-note)!important}
+ .mobile a{font-size:18px}
+ footer .footer-top,footer .footer-top a{font-size:17px}
+}
+#herbal-care>.tf-intro+.tf-intro{margin-top:12px}
