@@ -1,0 +1,119 @@
+/* 첫 화면 흐름: 공감 → 진찰 → 치료 → 믿을 이유 → 첫 방문 (index.html 전용) */
+.tf-hero-facts{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tf-hero-facts li{background:#fff;border:1px solid #BBD8FF;border-radius:10px;padding:14px 16px;min-width:0}
+.tf-hero-facts strong{display:block;font-size:19px;line-height:1.4;color:#245BBF;letter-spacing:-.03em}
+.tf-hero-facts span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:#405675}
+.tf-hero-time{margin:16px 0 0;font-size:15px;line-height:1.65;color:#405675}
+.tf-intro{max-width:760px;margin:18px 0 0;font-size:17px;line-height:1.8;color:#405675}
+.tf-grid{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tf-card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:24px 20px;background:#fff;border:1px solid #DCE8F8;border-radius:12px;color:#183153}
+.tf-card:hover{background:#EAF3FF;border-color:#A8C8FF}
+.tf-card strong{font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-card span{margin-top:8px;font-size:16px;line-height:1.7;color:#405675}
+.tf-card em{margin-top:auto;padding-top:16px;font-style:normal;font-size:15px;font-weight:650;color:#245BBF}
+.tf-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.tf-steps li{min-width:0;border-top:2px solid #2F6FE4;padding-top:18px}
+.tf-steps b{font-size:15px;color:#245BBF}
+.tf-steps strong{display:block;margin-top:6px;font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-steps span{display:block;margin-top:8px;font-size:16px;line-height:1.75;color:#405675}
+.tf-more{margin:30px 0 0;padding:0;border-top:1px solid #DCE8F8}
+.tf-more>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid #DCE8F8}
+.tf-more dt{font-size:18px;font-weight:650}
+.tf-more dd{margin:0;font-size:16px;line-height:1.75;color:#405675}
+.tf-reasons{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.tf-reasons li{padding:20px 0;border-top:1px solid #BBD8FF}
+.tf-reasons strong{display:block;font-size:21px;line-height:1.45;letter-spacing:-.03em}
+.tf-reasons span{display:block;margin-top:6px;font-size:16px;line-height:1.75;color:#405675}
+.tf-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:34px}
+@media(max-width:1024px){
+ .tf-grid,.tf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tf-card strong,.tf-steps strong,.tf-reasons strong{font-size:21px}
+ .tf-card span,.tf-steps span,.tf-reasons span,.tf-more dd,.tf-more dt{font-size:var(--mobile-detail)}
+ .tf-card em,.tf-hero-time,.tf-hero-facts span{font-size:var(--mobile-note)}
+}
+@media(max-width:740px){
+ .tf-hero-facts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px;background:#fff;border:1px solid #BBD8FF;border-radius:10px;padding:4px 16px}
+ .tf-hero-facts li{border:0;border-radius:0;padding:12px 0;background:none}
+ .tf-hero-facts li+li{border-top:1px solid #DCE8F8}
+ .tf-grid,.tf-reasons{grid-template-columns:minmax(0,1fr)}
+ .tf-grid{gap:10px;margin-top:24px}
+ .tf-card{padding:18px}
+ .tf-card em{padding-top:10px}
+ .tf-steps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+ .tf-more>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .tf-reasons{margin-top:24px}
+ main#top #team .doctor-profile .portrait{height:250px}
+}
+.tf-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.tf-photo{margin:28px 0 0}
+.tf-photo img{display:block;width:100%;height:clamp(220px,28vw,360px);object-fit:cover;object-position:50% 55%;border-radius:12px}
+@media(min-width:1025px){.featured-treatments.tf-three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+main#top .treatment-editorial-b .tf-three .treatment-feature-photo img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+main#top .hero-photo img{object-position:50% 30%}
+@media(max-width:1024px){
+ main#top .hero-photo{order:-1;height:clamp(300px,96vw,760px);min-height:0}
+ main#top .hero-photo img{object-position:50% 22%}
+ main#top .hero-photo .photo-note{display:none}
+}
+main#top .treatment-editorial-b .tf-three .treatment-feature-photo{aspect-ratio:4/3}
+@media(min-width:1025px){
+ main#top>#approach{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 56px}
+ #approach>.index,#approach>h2,#approach>.tf-intro{grid-column:1}
+ #approach>.tf-photo{grid-column:2;grid-row:1/4;margin:0}
+ #approach>.tf-photo img{height:300px}
+ #approach>.tf-steps{grid-column:1/-1}
+}
+.hero h1 .tf-name{display:block;margin-bottom:.5em;font-size:.48em;font-weight:650;letter-spacing:-.02em;color:#405675}
+main#top .index{font-size:16px;font-weight:650;letter-spacing:0;color:#245BBF}
+.tf-herbs{margin-top:32px;min-width:0}
+.tf-check{list-style:none;margin:14px 0 0;padding:0}
+.tf-check li{position:relative;padding:8px 0 8px 30px;font-size:17px;line-height:1.65}
+.tf-check li::before{content:"✓";position:absolute;left:2px;font-weight:700;color:#2F6FE4}
+main#top .section .tf-note{margin:18px 0 0;font-size:15px;line-height:1.7;color:#405675}
+#herbal-care>.tf-photo img{height:auto;aspect-ratio:1/1;object-position:50% 45%}
+@media(max-width:1024px){.tf-check li{font-size:var(--mobile-detail)}main#top .section .tf-note{font-size:var(--mobile-note)}}
+@media(min-width:1025px){
+ #herbal-care{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;grid-template-rows:auto auto auto auto 1fr}
+ #herbal-care>*{grid-column:1}
+ #herbal-care>.tf-photo{grid-column:2;grid-row:1/6;margin:0}
+ #herbal-care>.tf-photo img{aspect-ratio:572/829}
+}
+
+/* 휴대폰 가독성: 작은 글자 17px 이상, 자간 여유, 본문 색 진하게 */
+@media(max-width:1024px){
+ :root{--mobile-note:17px;--tf-text:#2F4562}
+ html:not(.kakao-inapp) body{font-size:19px}
+ main#top .hero h1{font-size:min(34px,8.7vw);letter-spacing:-.02em;line-height:1.38}
+ .kakao-inapp main#top .hero h1{font-size:min(36px,8.9vw)}
+ main#top .hero h1 .tf-name{font-size:19px;letter-spacing:0}
+ main#top .section h2,main#top .accident-band h2,main#top .v4-quick h2{letter-spacing:-.02em;line-height:1.4}
+ main#top .accident-band h2{font-size:min(28px,6.8vw)}
+ main#top .section h2 em,main#top .accident-band h2 em{color:#245BBF}
+ main#top .section h3,main#top .tf-card strong,main#top .tf-steps strong,main#top .tf-reasons strong,main#top .tf-hero-facts strong{letter-spacing:-.01em}
+ main#top .hero .lead,main#top .section p,main#top .accident-band p,main#top details p,
+ main#top .tf-intro,main#top .tf-card span,main#top .tf-steps span,main#top .tf-reasons span,main#top .tf-more dd,
+ main#top .tf-hero-facts span,main#top .tf-hero-time,main#top .tf-note,
+ main#top #team .doctor-credentials li,main#top .v4-today-main p,main#top .other-list span{color:var(--tf-text)}
+ main#top .hero .hero-accident,main#top .hero .hero-explore{font-size:18px}
+ main#top .tf-hero-time{line-height:1.7}
+ main#top .tf-hero-time strong{font-size:18px}
+ main#top .index,main#top .v4-quick .index,main#top .tf-steps b,main#top .tf-hero-time,main#top .other-list span,
+ main#top .v4-status,main#top .v4-text-link,main#top .v4-today-links a,main#top .accident-steps small,main#top .accident-steps span,
+ main#top .accident-fact small,main#top .doctor-name-row small,main#top .doctor-name-row h3 span,
+ main#top .pain-bottom a,main#top .research-cover :is(span,.research-en),main#top .research-paper :is(summary,.research-authors,a),
+ main#top .visit .sub,main#top #clinic-map-status,main#top .parking-note small{font-size:var(--mobile-note)!important}
+ main#top .parking-note strong{font-size:19px;line-height:1.6}
+ main#top .buttons .primary,main#top .tf-cta .primary{font-size:19px}
+ main#top .primary,.mobile a:last-child{background:#245BBF}
+ main#top #research :is(.research-paper p,.research-note),main#top .calendar-changes>strong{font-size:var(--mobile-note)!important}
+ .mobile a{font-size:18px}
+ footer .footer-top,footer .footer-top a{font-size:17px}
+}
+#herbal-care>.tf-intro+.tf-intro{margin-top:12px}
+#team .tf-days{margin:10px 0 14px;padding:12px 14px;background:#F3F8FF;border-radius:8px;font-size:17px;line-height:1.6;color:#2F4562}
+#team .tf-days div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+#team .tf-days div+div{margin-top:4px}
+#team .tf-days dt{color:#405675}
+#team .tf-days dd{margin:0;font-weight:650;color:#183153}
+#team .tf-days b{font-weight:inherit}
+main#top #team .doctor-card-body .doctor-specialty{min-height:0}
