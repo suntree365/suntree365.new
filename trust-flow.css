@@ -70,3 +70,5 @@ main#top .treatment-editorial-b .tf-three .treatment-feature-photo{aspect-ratio:
  #approach>.tf-photo img{height:300px}
  #approach>.tf-steps{grid-column:1/-1}
 }
+.hero h1 .tf-name{display:block;margin-bottom:.5em;font-size:.48em;font-weight:650;letter-spacing:-.02em;color:#405675}
+main#top .index{font-size:16px;font-weight:650;letter-spacing:0;color:#245BBF}
