@@ -1,0 +1,63 @@
+# 매일 아침 실제 홈페이지(suntree365.com)를 자동 점검합니다. AI를 쓰지 않습니다.
+# 문제가 있으면 Issues에 "홈페이지 자동 점검" 글이 올라가고, 해결되면 저절로 닫힙니다.
+name: 홈페이지 매일 점검
+
+on:
+  schedule:
+    - cron: "43 22 * * *" # 한국 시간 매일 오전 7시 43분
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # 수정안(PR): 반영하기 전에 수정된 파일을 점검
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          python3 .github/scripts/daily_check.py --base http://127.0.0.1:8000
+
+  # 매일: 실제 홈페이지를 점검하고 결과를 알림
+  live:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: 점검
+        id: check
+        run: |
+          code=0
+          python3 .github/scripts/daily_check.py --out report.md || code=$?
+          # 1은 "문제 발견". 그 밖의 코드나 빈 결과는 점검 도구 자체의 오류
+          if [ "$code" -gt 1 ] || [ ! -s report.md ]; then exit 1; fi
+          echo "problems=$code" >> "$GITHUB_OUTPUT"
+      - name: 알림
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PROBLEMS: ${{ steps.check.outputs.problems }}
+          TITLE: 홈페이지 자동 점검
+        run: |
+          number=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ "$PROBLEMS" = 0 ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "모두 해결되었습니다."; fi
+          elif [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body-file report.md --assignee "$OWNER"
+          elif ! diff -q <(gh issue view "$number" --json body --jq .body | tr -d '\r' | sed '/^$/d') <(sed '/^$/d' report.md) >/dev/null; then
+            # 내용이 바뀐 날에만 다시 알림
+            gh issue edit "$number" --body-file report.md
+            gh issue comment "$number" --body-file report.md
+          fi
