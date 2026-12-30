@@ -1778,7 +1778,7 @@ main#top #research .research-note{font-size:16px;line-height:1.7;color:#405675}
       href="https://booking.naver.com/booking/13/bizes/280075"
       target="_blank"
       rel="noopener noreferrer" data-booking-category="all">네이버 예약 ↗</a></div>
-    <script src="site.js?v=20261203-booking" defer></script>
+    <script src="site.js?v=20261230-holiday" defer></script>
     <script>/* 원장 소개의 진료 요일을 schedule.json 기본 요일표와 맞춤 */
 fetch('schedule.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.weekly)return;document.querySelectorAll('[data-days]').forEach(el=>{const days=[1,2,3,4,5,6,0].filter(i=>(d.weekly[i]||[]).includes(el.dataset.days)).map(i=>'일월화수목금토'[i]);if(days.length)el.textContent=days.join('·')+'요일'})}).catch(()=>{});</script>
     <script>(()=>{
