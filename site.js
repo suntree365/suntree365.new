@@ -145,16 +145,21 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
   const todayPolicy=datePolicy(todayKST);
   const showRegularClosure=()=>setToday('confirmed','정기 휴진',shortDate+' 휴진',todayPolicy.name+' 당일은 정기 휴진일입니다.');
   const formatHours=policy=>!policy.verified?'기본 요일별 진료시간 '+policy.hours+'. 공휴일 여부 및 변경 시간은 전화로 확인해 주세요.':(policy.name?policy.name+' 진료시간 ':'진료시간 ')+policy.hours;
+  // Near the end of a month, also announce next month's holidays up to 7 days ahead (e.g. 1/1).
+  const weekAheadKST=new Date(nowKST.getTime()+7*24*60*60*1000).toISOString().slice(0,10);
+  const isUpcoming=day=>day>=todayKST&&(day.startsWith(thisMonth+'-')||day<=weekAheadKST);
   const renderChanges=entries=>{
     const map=new Map(entries.filter(([day])=>day>=todayKST&&day.startsWith(thisMonth+'-')));
-    for(const md of Object.keys(regularHolidays[thisMonth.slice(0,4)]||annualClosures)){
-      const day=thisMonth.slice(0,4)+'-'+md;
-      if(day>=todayKST&&day.startsWith(thisMonth+'-')&&!map.has(day))map.set(day,null);
+    for(const year of new Set([thisMonth.slice(0,4),weekAheadKST.slice(0,4)])){
+      for(const md of Object.keys(regularHolidays[year]||annualClosures)){
+        const day=year+'-'+md;
+        if(isUpcoming(day)&&!map.has(day))map.set(day,null);
+      }
     }
     if(nextChange){
       const next=[...map].filter(([day])=>day>todayKST).sort(([a],[b])=>a.localeCompare(b))[0];
       nextChange.hidden=!next;
-      if(next){const [day,entry]=next;const policy=datePolicy(day);const note=policy.closed?policy.name+' 정기 휴진':entry?.note||(entry?.doctors?.length===0?'휴진':entry?.doctors?.join(' · ')||policy.name||'진료시간 변경');nextChange.textContent='다음 변경 일정: '+Number(day.slice(5,7))+'/'+Number(day.slice(8))+' · '+note;}
+      if(next){const [day,entry]=next;const policy=datePolicy(day);const note=policy.closed?policy.name+' 정기 휴진':entry?.note||(entry?.doctors?.length===0?'휴진':entry?.doctors?.join(' · ')||policy.name||'진료시간 변경')+(policy.name&&!policy.closed&&entry?.doctors?.length!==0?' '+(entry?.hours||policy.hours.split(' · ')[0])+' 진료':'');nextChange.textContent='다음 변경 일정: '+Number(day.slice(5,7))+'/'+Number(day.slice(8))+' · '+note;}
     }
     const rows=[...map].sort(([a],[b])=>a.localeCompare(b)).map(([day,entry])=>{
       const policy=datePolicy(day);
@@ -171,7 +176,7 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
   const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date+'T00:00:00Z'))&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)===date;
   const stale=message=>{
     setMode('stale');
-    if(status)status.innerHTML='<strong>최신 진료 일정 확인이 필요합니다</strong><p>'+escape(message)+' 아래 기본 요일표는 변동될 수 있습니다. <a href="tel:03180033653">전화 031-8003-3653</a></p>';
+    if(status)status.innerHTML='<strong>최신 진료 일정 확인이 필요합니다</strong><p>'+escape(message)+' 원장별 진료 요일은 전화로 확인해 주세요. <a href="tel:03180033653">전화 031-8003-3653</a></p>';
     const changeCount=renderChanges([]);
     if(!changeCount){
       host.hidden=false;
@@ -214,7 +219,7 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
       });
       setMode('loaded');
       const changeCount=renderChanges(entries);
-      if(status)status.innerHTML='<strong>'+escape(monthLabel)+' 확인된 진료 일정</strong><p>'+(changeCount?'예정된 휴진·공휴일·대진 등 변경 일정을 확인해 주세요.':'이번 달 등록된 예정 변경 일정이 없습니다. 방문 전 전화로 확인하실 수 있습니다.')+'</p>';
+      if(status)status.innerHTML='<strong>'+escape(monthLabel)+' 확인된 진료 일정</strong><p>'+(changeCount?'예정된 휴진·공휴일·대진 등 변경 일정을 확인해 주세요.':'등록된 예정 변경 일정이 없습니다. 방문 전 전화로 확인하실 수 있습니다.')+'</p>';
       if(todayPolicy.closed){showRegularClosure();return;}
       const entry=d.overrides&&d.overrides[todayKST];
       // A note alone may describe an unstructured change, so don't infer today's doctor.
