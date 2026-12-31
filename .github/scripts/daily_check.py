@@ -126,6 +126,12 @@ class Checker:
 
     def check_content(self, path, page):
         text = " ".join(page.texts)
+        # Check each address independently, including contact panels and footers.
+        flat = re.sub(r"\s+", "", text)
+        for detail in flat.split("동탄솔빛로47,능동프라자2층203호")[1:]:
+            if not re.match(r"(?:\(?나루마을새마을금고옆\)?)?거기부동산·케로케로동탄점이있는건물", detail):
+                self.fail(path, "주소마다 거기부동산·케로케로동탄점 안내가 있는지 확인해 주세요.")
+                break
         for word in BANNED:
             if word in text:
                 self.fail(path, f"확인이 필요한 표현: “{word}”")
