@@ -25,9 +25,29 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
     document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close()});
   }
 
+})();
+
+(function watchClinicDate(loadSchedule){
+  'use strict';
+  if(!document.getElementById('schedule-calendar'))return;
+  // One request per Korean calendar day, including suspended and restored tabs.
+  let activeDay, midnight;
+  function refresh(){
+    const nowKST=new Date(Date.now()+9*60*60*1000);
+    const day=nowKST.toISOString().slice(0,10);
+    clearTimeout(midnight);
+    midnight=setTimeout(refresh,86400000-nowKST.getTime()%86400000);
+    if(day===activeDay)return;
+    activeDay=day;
+    loadSchedule(nowKST,()=>activeDay===day);
+  }
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  refresh();
+})(function loadSchedule(nowKST,isCurrent){
+  'use strict';
   const host=document.getElementById('schedule-calendar');
   const status=document.getElementById('schedule-status');
-  if(!host)return;
   const section=document.getElementById('schedule');
   const todayPanel=document.getElementById('today-clinic');
   const todayStatus=document.getElementById('today-status');
@@ -49,8 +69,6 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
       todayDoctors.textContent=doctors?'오늘 진료 의료진: '+doctors:'';
     }
   };
-  // Independent of the visitor's device timezone.
-  const nowKST=new Date(Date.now()+9*60*60*1000);
   const todayKST=nowKST.toISOString().slice(0,10);
   const thisMonth=todayKST.slice(0,7);
   const weekday=nowKST.getUTCDay();
@@ -157,22 +175,30 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
     const changeCount=renderChanges([]);
     if(!changeCount){
       host.hidden=false;
-      host.innerHTML='<p class="calendar-empty">원장별 최신 월별 일정은 등록 후 표시합니다. 방문 전 전화로 확인해 주세요.</p>';
+      host.innerHTML='<p class="calendar-empty">원장별 진료 일정은 방문 전 전화로 확인해 주세요.</p>';
     }
     if(todayPolicy.closed){showRegularClosure();return;}
     setToday('stale','원장 일정 확인 필요',shortDate+' 진료 안내',formatHours(todayPolicy)+' · 오늘 진료 의료진은 전화로 확인해 주세요.');
   };
+  // Do not leave yesterday's doctors visible during the midnight request.
+  setMode('pending');
+  if(status)status.textContent=monthLabel+' 진료 일정을 확인하고 있습니다.';
+  host.hidden=true;
+  if(nextChange)nextChange.hidden=true;
+  setToday('pending','일정 확인 중',shortDate+' 진료 안내','진료 일정을 확인하고 있습니다.');
   fetch('schedule.json',{cache:'no-cache'})
     .then(response=>{if(!response.ok)throw Error('fetch failed');return response.json()})
     .then(d=>{
+      if(!isCurrent())return;
       const names=['김성수','박세운','최영재'];
       if(!d||!d.weekly||![0,1,2,3,4,5,6].every(i=>validDoctors(d.weekly[i],names)))throw Error('invalid weekly schedule');
-      // Never interpret a previous month's schedule as confirmed current availability.
-      if(d.month!==thisMonth||d.confirmed!==true){
-        stale(monthLabel+' 확정 일정이 아직 등록되지 않았습니다.');
+      // month records the last publication. Weekly hours recur until edited.
+      if(d.confirmed!==true){
+        stale('진료 일정이 아직 확정되지 않았습니다.');
         return;
       }
-      const entries=Object.entries(d.overrides||{});
+      if(!d.overrides||typeof d.overrides!=='object'||Array.isArray(d.overrides))throw Error('invalid overrides');
+      const entries=Object.entries(d.overrides);
       if(entries.some(([day,entry])=>!validDate(day)||!entry||typeof entry!=='object'||Array.isArray(entry)||
         (entry.doctors!==undefined&&!validDoctors(entry.doctors,names))||
         (entry.note!==undefined&&typeof entry.note!=='string')||
@@ -197,9 +223,8 @@ if (/KAKAOTALK/i.test(navigator.userAgent || '')) document.documentElement.class
       const message=entry&&entry.hours?'등록 진료시간: '+entry.hours:formatHours(todayPolicy);
       setToday(doctors&&todayPolicy.verified?'confirmed':'stale',doctors&&todayPolicy.verified?'일정 확인됨':'변경 확인 필요',shortDate+' 진료 안내',message+(entry&&entry.note?' · '+entry.note:'')+(!doctors?' · 오늘 진료 의료진은 전화로 확인해 주세요.':''),doctors?doctors.join(' · '):null);
     })
-    .catch(()=>stale('월별 일정을 불러오지 못했거나 자료 확인이 필요합니다.'));
-
-})();
+    .catch(()=>{if(isCurrent())stale('진료 일정을 불러오지 못했거나 자료 확인이 필요합니다.');});
+});
 
 /* FAQ: keep every question in the HTML, reveal the first five initially. */
 (()=>{

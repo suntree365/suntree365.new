@@ -160,17 +160,18 @@ class Checker:
         status, body = self.get("/schedule.json")
         try:
             data = json.loads(body) if status == 200 else None
-            month, weekly = data["month"], data["weekly"]
+            weekly = data["weekly"]
             names = {n for d in weekly.values() for n in d}
         except (ValueError, TypeError, KeyError, AttributeError):
             self.fail("진료 일정", "진료 일정 파일(schedule.json)을 읽을 수 없습니다")
             return
         if names - DOCTORS:
             self.fail("진료 일정", f"현재 원장님이 아닌 이름이 있습니다: {', '.join(sorted(names - DOCTORS))}")
-        this_month = self.today.strftime("%Y-%m")
-        if month < this_month or data.get("confirmed") is not True:
-            self.fail("진료 일정", f"{self.today.month}월 원장님 일정이 아직 등록되지 않았습니다. "
-                                 "홈페이지에 “원장 일정 확인 필요”로 표시됩니다")
+        # The weekly roster recurs. The last publication month is not an expiry.
+        if data.get("confirmed") is not True:
+            self.fail("진료 일정", "진료 일정이 아직 확정되지 않았습니다.")
+        if set(weekly) != set("0123456") or not isinstance(data.get("overrides"), dict):
+            self.fail("진료 일정", "기본 진료 요일 또는 날짜별 변경 일정 형식을 확인해 주세요.")
 
     def check_calendar(self):
         """12월에는 다음 해 공휴일 목록이 들어 있는지 확인한다."""
